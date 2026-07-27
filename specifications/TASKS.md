@@ -1,0 +1,4943 @@
+# TASKS.md
+
+# Implementation Roadmap
+
+## Purpose
+
+This document translates the architectural specifications of the Migration Intelligence Platform into a structured implementation roadmap.
+
+The specifications define the platform architecture, responsibilities, workflows, and contracts.
+
+This roadmap defines the engineering work required to realize that architecture.
+
+The roadmap is organized into implementation phases that respect architectural dependencies, subsystem responsibilities, and development priorities.
+
+Every implementation task references one or more architectural specifications and exists to implement those specifications faithfully.
+
+This document is the bridge between architecture and source code.
+
+---
+
+# Relationship to the Specifications
+
+The repository follows a Specification-Driven Development (SDD) methodology.
+
+Each document has a distinct purpose.
+
+| Document | Purpose |
+|-----------|---------|
+| README.md | Repository overview and onboarding |
+| specifications/ | Defines the platform architecture |
+| AGENTS.md | Defines engineering governance |
+| TASKS.md | Defines the implementation roadmap |
+| Source Code | Implements approved tasks |
+
+The architectural specifications remain the canonical source of truth.
+
+TASKS.md must never redefine architectural responsibilities.
+
+Whenever implementation and specifications appear to conflict, the specifications take precedence until intentionally revised.
+
+---
+
+# Development Philosophy
+
+Implementation follows a structured engineering workflow.
+
+```
+Vision
+      │
+      ▼
+Product Requirements
+      │
+      ▼
+Architecture
+      │
+      ▼
+Implementation Roadmap
+      │
+      ▼
+Source Code
+      │
+      ▼
+Testing
+      │
+      ▼
+Validation
+```
+
+Architecture defines **what** should be built.
+
+The roadmap defines **when** and **how** it should be built.
+
+Implementation realizes the roadmap.
+
+Testing verifies compliance with the specifications.
+
+---
+
+# Objectives of the Roadmap
+
+The implementation roadmap exists to:
+
+- Translate specifications into executable engineering work.
+- Preserve architectural integrity throughout development.
+- Identify implementation dependencies.
+- Enable incremental platform delivery.
+- Support parallel development where appropriate.
+- Provide traceability between specifications and implementation.
+- Define measurable completion criteria.
+- Reduce implementation ambiguity for both human developers and AI coding assistants.
+
+The roadmap should remain stable as implementation progresses while evolving alongside approved architectural changes.
+
+---
+
+# Guiding Principles
+
+Every implementation task within this roadmap should adhere to the following principles.
+
+## Architecture First
+
+Architecture is defined before implementation.
+
+Implementation should never introduce new architectural concepts without corresponding specification updates.
+
+---
+
+## Traceability
+
+Every implementation task must reference one or more architectural specifications.
+
+Every significant implementation should be traceable back to a documented architectural decision.
+
+---
+
+## Incremental Delivery
+
+The platform should be developed through incremental, independently verifiable milestones.
+
+Each completed phase should provide measurable progress toward the overall platform vision.
+
+---
+
+## Dependency-Driven Sequencing
+
+Implementation order is determined by architectural dependencies rather than perceived complexity.
+
+Foundational capabilities should always be completed before higher-level platform features.
+
+---
+
+## Separation of Responsibilities
+
+Tasks should implement only the responsibilities assigned to their owning subsystem.
+
+Subsystem boundaries defined by the architecture must remain intact throughout implementation.
+
+---
+
+## Verification Before Completion
+
+No task is considered complete until it satisfies its acceptance criteria and complies with the relevant specifications.
+
+Working code alone does not constitute completion.
+
+---
+
+# Roadmap Organization
+
+The roadmap is organized into implementation phases.
+
+Each phase groups together related engineering work while respecting architectural dependencies.
+
+Within each phase, implementation is divided into individual tasks.
+
+Every task contains:
+
+- Task Identifier
+- Objective
+- Referenced Specifications
+- Dependencies
+- Deliverables
+- Implementation Notes
+- Acceptance Criteria
+- Completion Status
+
+Implementation Notes provide implementation guidance without redefining the architecture.
+
+Typical implementation notes may include:
+
+- Preferred libraries or frameworks
+- Expected project location
+- Required interfaces
+- Integration points
+- Constraints
+- Extension considerations
+
+Implementation Notes should never contradict the architectural specifications.
+
+Every task may optionally define an **Out of Scope** section.
+
+Out of Scope explicitly identifies work that should not be implemented as part of the current task.
+
+Typical examples include:
+
+- Functionality belonging to later phases
+- Features owned by other subsystems
+- Performance optimizations scheduled for future work
+- User interface implementation for backend tasks
+
+This helps prevent architectural drift and unnecessary implementation.
+
+This standardized structure ensures consistency throughout the repository.
+
+---
+
+# Task Lifecycle
+
+Each implementation task progresses through a defined lifecycle.
+
+| Status | Description |
+|----------|-------------|
+| Planned | Task has been defined but implementation has not begun. |
+| In Progress | Active implementation is underway. |
+| Review | Implementation is complete and awaiting validation. |
+| Complete | Task has been validated and accepted. |
+| Blocked | Progress is prevented by unresolved dependencies. |
+
+Tasks should only transition to **Complete** after satisfying all acceptance criteria and preserving architectural integrity.
+
+---
+
+# Task Priority
+
+Task priority is determined by dependency relationships rather than implementation effort.
+
+Higher-level architectural foundations always take precedence over downstream capabilities.
+
+The recommended priority order is:
+
+1. Repository and project foundation
+2. Shared domain models
+3. Data persistence
+4. Core platform services
+5. Intelligence services
+6. Backend orchestration
+7. User workspace
+8. Reporting and publishing
+9. Stabilization and optimization
+
+This ordering minimizes rework and reduces implementation risk.
+
+---
+
+# Parallel Development
+
+Where architectural dependencies permit, multiple tasks may be implemented concurrently.
+
+Parallel implementation is encouraged when:
+
+- Dependencies have already been completed.
+- Architectural contracts are stable.
+- Subsystem responsibilities remain isolated.
+- Teams or AI agents are working on independent components.
+
+Parallel work must never compromise architectural consistency.
+
+---
+
+# Traceability Model
+
+The repository maintains complete traceability between architecture and implementation.
+
+Every engineering artifact should participate in the following chain.
+
+```
+Vision
+      │
+      ▼
+Product Requirements
+      │
+      ▼
+Architecture Specification
+      │
+      ▼
+Implementation Task
+      │
+      ▼
+Source Code
+      │
+      ▼
+Tests
+      │
+      ▼
+Validation
+```
+
+This traceability enables developers to understand why a piece of code exists and which architectural decisions it implements.
+
+---
+
+# Using This Roadmap
+
+Before beginning implementation, developers and AI coding assistants should follow this process.
+
+1. Read the relevant architectural specifications.
+2. Identify the subsystem responsible for the requested functionality.
+3. Locate the corresponding implementation task within this roadmap.
+4. Verify all prerequisite dependencies have been completed.
+5. Implement only the responsibilities assigned to that task.
+6. Validate the implementation against the specification.
+7. Execute all required tests.
+8. Update task status upon successful completion.
+
+Implementation should always begin with the specifications—not with assumptions or code.
+
+---
+
+# Scope of This Document
+
+This roadmap defines implementation activities only.
+
+It does not redefine:
+
+- platform architecture,
+- subsystem responsibilities,
+- domain models,
+- processing workflows,
+- or architectural contracts.
+
+Those topics are defined exclusively within the architectural specifications.
+
+The purpose of this roadmap is to organize engineering work in a manner that preserves the integrity of those specifications throughout the development lifecycle.
+
+---
+
+# What's Next
+
+The remainder of this document is organized into the following sections:
+
+- **Part 2 — Development Phases**  
+  High-level implementation phases and milestone sequencing.
+
+- **Part 3 — Detailed Implementation Tasks**  
+  Individual implementation tasks with objectives, dependencies, deliverables, and acceptance criteria.
+
+- **Part 4 — Task Dependency Graph**  
+  Relationships between implementation tasks and subsystem dependencies.
+
+- **Part 5 — Architecture Coverage Matrix**
+
+This matrix provides traceability between architectural specifications and implementation tasks.
+
+| Specification | Primary Tasks |
+|---------------|---------------|
+| 00_vision.md | All phases |
+| 01_product_requirements.md | All phases |
+| 02_architecture.md | All phases |
+| 03_database.md | Phase 2 |
+| 04_context_engine.md | Phase 3 |
+| 05_knowledge_platform.md | Phase 4 |
+| 06_retrieval_platform.md | Phase 5 |
+| 07_connector_framework.md | Phase 3 |
+| 08_migration_engine.md | Phase 5 |
+| 09_persona_engine.md | Phase 6 |
+| 10_llm_engine.md | Phase 6 |
+| 11_backend.md | Phase 7 |
+| 12_frontend.md | Phase 8 |
+| 13_workspace.md | Phase 8 |
+| 14_reporting.md | Phase 9 |
+
+Every specification should have corresponding implementation tasks before development is considered complete.
+
+- **Part 6 — Definition of Done**  
+  Repository-wide completion criteria for implementation tasks.
+
+- **Part 7 — Progress Tracking**  
+  Templates and conventions for tracking implementation progress.
+  # Part 2 — Development Phases
+
+## Overview
+
+The Migration Intelligence Platform is implemented through a sequence of structured development phases.
+
+Each phase builds upon the capabilities delivered by the previous phases while preserving the architectural boundaries defined in the specifications.
+
+The phases are organized according to engineering dependencies rather than the order in which the specifications are written.
+
+Every phase concludes with a measurable milestone that represents a stable point in the platform's evolution.
+
+---
+
+# Phase Overview
+
+| Phase | Name | Primary Outcome |
+|--------|------|-----------------|
+| Phase 1 | Repository Foundation | Development environment and project structure established |
+| Phase 2 | Core Domain & Persistence | Shared domain models and persistence layer completed |
+| Phase 3 | Context Intelligence Platform | Context extraction and normalization pipeline operational |
+| Phase 4 | Organizational Knowledge Platform | Organizational knowledge repository and management services operational |
+| Phase 5 | Retrieval & Intelligence Platform | Evidence retrieval and migration reasoning pipeline operational |
+| Phase 6 | AI & Persona Services | Persona adaptation and AI orchestration services operational |
+| Phase 7 | Backend Platform | API layer, orchestration services, and workflow engine completed |
+| Phase 8 | Workspace Experience | User interface and interactive workspace completed |
+| Phase 9 | Reporting Platform | Report generation, export, and publishing capabilities completed |
+| Phase 10 | Stabilization & Production Readiness | Testing, optimization, security, monitoring, and deployment readiness |
+
+---
+
+# Phase 1 — Repository Foundation
+
+## Objective
+
+Establish the development environment, repository structure, tooling, configuration management, coding standards, continuous integration, and shared project infrastructure.
+
+### Implements
+
+- Repository standards
+- Development environment
+- Project scaffolding
+
+### Milestone
+
+Developers can clone the repository, install dependencies, execute tests, and run the platform locally.
+
+---
+
+# Phase 2 — Core Domain & Persistence
+
+## Objective
+
+Implement the shared domain model that every platform component depends upon.
+
+This phase establishes:
+
+- domain entities
+- canonical artifacts
+- persistence layer
+- repositories
+- database migrations
+- shared models
+
+No business logic is introduced during this phase.
+
+### Implements
+
+- Database specification
+- Shared platform models
+- Persistence infrastructure
+
+### Milestone
+
+Every subsystem can persist and retrieve its canonical artifacts using a stable persistence layer.
+
+---
+
+# Phase 3 — Context Intelligence Platform
+
+## Objective
+
+Implement the Context Intelligence Engine responsible for acquiring, parsing, normalizing, validating, and enriching migration context.
+
+This phase includes:
+
+- connector ingestion
+- parsing
+- normalization
+- context modeling
+- validation
+- enrichment
+
+The output of this phase is the canonical Context Model.
+
+### Depends On
+
+- Phase 2
+
+### Milestone
+
+The platform can successfully transform raw migration artifacts into validated Context Models.
+
+---
+
+# Phase 4 — Organizational Knowledge Platform
+
+## Objective
+
+Implement the Organizational Knowledge Platform responsible for storing, indexing, organizing, versioning, and maintaining enterprise migration knowledge.
+
+This phase introduces:
+
+- knowledge repository
+- indexing
+- metadata
+- relationships
+- governance
+- lifecycle management
+
+### Depends On
+
+- Phase 2
+- Phase 3
+
+### Milestone
+
+Validated Context Models can be converted into reusable organizational knowledge.
+
+---
+
+# Phase 5 — Retrieval & Intelligence Platform
+
+## Objective
+
+Implement the evidence retrieval engine together with the Migration Intelligence Engine.
+
+This phase delivers:
+
+- semantic retrieval
+- evidence ranking
+- evidence packaging
+- migration reasoning
+- compatibility analysis
+- recommendation generation
+- confidence scoring
+
+This is the first phase that generates migration intelligence.
+
+### Depends On
+
+- Phase 4
+
+### Milestone
+
+The platform produces explainable migration recommendations supported by evidence.
+
+---
+
+# Phase 6 — AI & Persona Services
+
+## Objective
+
+Implement the AI orchestration and persona adaptation services.
+
+This phase includes:
+
+- prompt orchestration
+- model abstraction
+- structured outputs
+- persona adaptation
+- response customization
+- AI workflow management
+
+This phase augments migration intelligence without replacing deterministic reasoning.
+
+### Depends On
+
+- Phase 5
+
+### Milestone
+
+Migration intelligence can be tailored to different stakeholder personas while maintaining evidence traceability.
+
+---
+
+# Phase 7 — Backend Platform
+
+## Objective
+
+Implement the backend services responsible for coordinating workflows across all platform components.
+
+This phase introduces:
+
+- REST APIs
+- authentication
+- authorization
+- orchestration
+- workflow execution
+- asynchronous jobs
+- service coordination
+
+The backend coordinates platform components without assuming their responsibilities.
+
+### Depends On
+
+- Phases 2–6
+
+### Milestone
+
+The complete intelligence pipeline is accessible through stable backend APIs.
+
+---
+
+# Phase 8 — Workspace Experience
+
+## Objective
+
+Implement the frontend application and workspace experience.
+
+This phase includes:
+
+- dashboard
+- project management
+- workflow visualization
+- evidence exploration
+- migration analysis
+- report viewing
+- collaboration features
+
+The workspace presents platform intelligence but does not perform migration reasoning.
+
+### Depends On
+
+- Phase 7
+
+### Milestone
+
+Users can perform end-to-end migration analysis through the workspace.
+
+---
+
+# Phase 9 — Reporting Platform
+
+## Objective
+
+Implement the reporting subsystem responsible for transforming migration intelligence into publishable reports.
+
+Capabilities include:
+
+- report templates
+- export
+- PDF generation
+- presentation generation
+- executive summaries
+- technical reports
+- audit reports
+
+### Depends On
+
+- Phase 8
+
+### Milestone
+
+Migration intelligence can be published as stakeholder-specific reports.
+
+---
+
+# Phase 10 — Stabilization & Production Readiness
+
+## Objective
+
+Prepare the platform for production deployment.
+
+This phase includes:
+
+- comprehensive testing
+- performance optimization
+- security hardening
+- monitoring
+- observability
+- deployment automation
+- documentation
+- production validation
+
+No major architectural changes should occur during this phase.
+
+### Depends On
+
+- Phases 1–9
+
+### Milestone
+
+The platform satisfies all production readiness criteria and is prepared for deployment.
+
+---
+
+# Dependency Flow
+
+Implementation should proceed according to the following dependency graph.
+
+```text
+Phase 1
+     │
+     ▼
+Phase 2
+     │
+     ▼
+Phase 3
+     │
+     ▼
+Phase 4
+     │
+     ▼
+Phase 5
+     │
+     ▼
+Phase 6
+     │
+     ▼
+Phase 7
+     │
+     ▼
+Phase 8
+     │
+     ▼
+Phase 9
+     │
+     ▼
+Phase 10
+```
+
+Although implementation is primarily sequential, independent tasks within each phase may be executed in parallel provided their dependencies have been satisfied and subsystem boundaries remain intact.
+
+---
+
+# Phase Completion
+
+A development phase is considered complete only when:
+
+- All implementation tasks assigned to the phase are complete.
+- All acceptance criteria have been satisfied.
+- Required tests pass successfully.
+- Architectural contracts remain intact.
+- Documentation has been updated where necessary.
+- Downstream phases are no longer blocked by unresolved dependencies.
+
+Completion of a phase establishes a stable foundation for subsequent implementation work.
+# Part 3A — Phase 1: Repository Foundation
+
+## Overview
+
+The objective of Phase 1 is to establish the development environment, repository standards, project structure, tooling, and shared infrastructure required for all subsequent implementation.
+
+No business logic or platform functionality is implemented during this phase.
+
+Instead, this phase creates a stable and repeatable development environment that enables every subsequent phase of the project.
+
+---
+
+# Epic 1.1 — Repository Initialization
+
+## Objective
+
+Establish the repository structure, project layout, dependency management, and development environment.
+
+---
+
+### Task P1.1.1 — Initialize Repository Structure
+
+#### Objective
+
+Create the standard repository layout that will house all platform components.
+
+#### Implements
+
+- Repository standards
+
+#### Deliverables
+
+- `backend/`
+- `frontend/`
+- `specifications/`
+- `tests/`
+- `scripts/`
+- `docs/`
+- `.github/`
+- `.gitignore`
+- `README.md`
+- `AGENTS.md`
+- `TASKS.md`
+
+#### Acceptance Criteria
+
+- Repository structure follows project conventions.
+- Directory naming is consistent.
+- All top-level folders exist.
+- Repository documentation is present.
+
+#### Status
+
+Complete
+
+---
+
+### Task P1.1.2 — Configure Development Environment
+
+#### Objective
+
+Configure the local development environment for backend and frontend development.
+
+#### Implements
+
+Repository Foundation
+
+#### Deliverables
+
+- Python environment
+- Node.js environment
+- Environment variable management
+- Virtual environment configuration
+
+#### Acceptance Criteria
+
+- Backend starts successfully.
+- Frontend starts successfully.
+- Environment variables load correctly.
+
+#### Status
+
+Complete
+
+---
+
+### Task P1.1.3 — Configure Dependency Management
+
+#### Objective
+
+Establish reproducible dependency management for all platform components.
+
+#### Deliverables
+
+- Backend dependency configuration
+- Frontend dependency configuration
+- Lock files
+- Version constraints
+
+#### Acceptance Criteria
+
+- Dependencies install successfully.
+- Builds are reproducible.
+- Version conflicts are eliminated.
+
+#### Status
+
+Complete
+
+---
+
+# Epic 1.2 — Development Standards
+
+## Objective
+
+Define repository-wide development standards.
+
+---
+
+### Task P1.2.1 — Configure Formatting
+
+#### Deliverables
+
+- Black
+- Ruff formatting
+- Prettier
+
+#### Acceptance Criteria
+
+- Formatting executes successfully.
+- Repository follows consistent style.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.2.2 — Configure Static Analysis
+
+#### Deliverables
+
+- Ruff linting
+- MyPy
+- ESLint
+
+#### Acceptance Criteria
+
+- Static analysis passes.
+- CI validates linting.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.2.3 — Configure Pre-Commit Hooks
+
+#### Deliverables
+
+- Formatting hooks
+- Lint hooks
+- Test hooks
+
+#### Acceptance Criteria
+
+- Hooks execute automatically.
+- Invalid commits are prevented.
+
+#### Status
+
+Planned
+
+---
+
+# Epic 1.3 — Backend Foundation
+
+## Objective
+
+Create the backend application skeleton.
+
+---
+
+### Task P1.3.1 — Initialize FastAPI Application
+
+#### Implements
+
+11_backend.md
+
+#### Deliverables
+
+- FastAPI application
+- Application factory
+- Configuration module
+
+#### Acceptance Criteria
+
+- Application starts successfully.
+- Health endpoint available.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.3.2 — Configure Project Structure
+
+#### Deliverables
+
+- routers/
+- services/
+- repositories/
+- models/
+- schemas/
+- core/
+- utils/
+
+#### Acceptance Criteria
+
+- Project structure follows architecture.
+- Layer separation maintained.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.3.3 — Configure Logging
+
+#### Deliverables
+
+- Structured logging
+- Log configuration
+- Request logging
+
+#### Acceptance Criteria
+
+- Logs generated consistently.
+- Errors logged correctly.
+
+#### Status
+
+Planned
+
+---
+
+# Epic 1.4 — Frontend Foundation
+
+## Objective
+
+Create the frontend application skeleton.
+
+---
+
+### Task P1.4.1 — Initialize React Application
+
+#### Implements
+
+12_frontend.md
+
+#### Deliverables
+
+- React project
+- Vite configuration
+- TypeScript configuration
+
+#### Acceptance Criteria
+
+- Frontend launches successfully.
+- Hot reload operational.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.4.2 — Configure Frontend Structure
+
+#### Deliverables
+
+- components/
+- pages/
+- layouts/
+- services/
+- hooks/
+- assets/
+
+#### Acceptance Criteria
+
+- Folder structure follows standards.
+- Components build successfully.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.4.3 — Configure API Client
+
+#### Deliverables
+
+- HTTP client
+- Request interceptor
+- Error handler
+
+#### Acceptance Criteria
+
+- API communication operational.
+- Errors handled consistently.
+
+#### Status
+
+Planned
+
+---
+
+# Epic 1.5 — Testing Infrastructure
+
+## Objective
+
+Establish the testing framework used throughout the project.
+
+---
+
+### Task P1.5.1 — Configure Backend Testing
+
+#### Deliverables
+
+- Pytest
+- Test configuration
+- Fixtures
+
+#### Acceptance Criteria
+
+- Backend tests execute successfully.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.5.2 — Configure Frontend Testing
+
+#### Deliverables
+
+- React testing framework
+- Component testing
+- Mock configuration
+
+#### Acceptance Criteria
+
+- Frontend tests execute successfully.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.5.3 — Configure Coverage Reporting
+
+#### Deliverables
+
+- Coverage reports
+- Coverage thresholds
+
+#### Acceptance Criteria
+
+- Coverage generated automatically.
+- Thresholds enforced.
+
+#### Status
+
+Planned
+
+---
+
+# Epic 1.6 — Continuous Integration
+
+## Objective
+
+Automate repository validation.
+
+---
+
+### Task P1.6.1 — Configure GitHub Actions
+
+#### Deliverables
+
+- Build workflow
+- Test workflow
+- Lint workflow
+
+#### Acceptance Criteria
+
+- CI executes successfully.
+- Failed builds block merges.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.6.2 — Configure Security Scanning
+
+#### Deliverables
+
+- Dependency scanning
+- Secret scanning
+
+#### Acceptance Criteria
+
+- Vulnerabilities detected automatically.
+
+#### Status
+
+Planned
+
+---
+
+### Task P1.6.3 — Configure Release Pipeline
+
+#### Deliverables
+
+- Versioning
+- Release workflow
+- Build artifacts
+
+#### Acceptance Criteria
+
+- Releases generated consistently.
+
+#### Status
+
+Planned
+
+---
+
+# Phase 1 Completion Criteria
+
+Phase 1 is considered complete when:
+
+- Repository structure has been established.
+- Backend application launches successfully.
+- Frontend application launches successfully.
+- Development environments are reproducible.
+- Formatting and linting are operational.
+- Testing infrastructure is functional.
+- Continuous integration validates every change.
+- Repository documentation is complete.
+- No architectural functionality has been implemented beyond the project foundation.
+
+---
+## Phase 1 Exit Gate
+
+Before beginning Phase 2, verify that:
+
+- All Phase 1 tasks are marked Complete.
+- All acceptance criteria have been satisfied.
+- All automated tests pass.
+- Continuous Integration succeeds.
+- No Phase 1 blockers remain.
+- Repository structure is stable.
+- Architectural boundaries remain intact.
+
+Only after these conditions are met should implementation proceed to the next phase.
+
+---
+
+# Phase 1 Deliverables
+
+Upon completion, the repository will provide:
+
+- Standardized project structure
+- Backend application skeleton
+- Frontend application skeleton
+- Development tooling
+- Testing infrastructure
+- Continuous integration
+- Repository governance
+- Engineering standards
+
+These deliverables provide the stable foundation required for implementing the Core Domain & Persistence phase.
+# Part 3B — Phase 2: Core Domain & Persistence
+
+## Overview
+
+The objective of Phase 2 is to establish the shared domain model and persistence infrastructure that forms the foundation of the Migration Intelligence Platform.
+
+Every subsystem within the platform depends on a consistent domain model and a reliable persistence layer.
+
+This phase intentionally focuses on **data structures and persistence** rather than business logic.
+
+No migration reasoning, retrieval, AI orchestration, or reporting functionality is implemented during this phase.
+
+Instead, this phase creates the canonical models, repositories, and database infrastructure that every subsequent phase will consume.
+
+---
+
+# Epic 2.1 — Database Infrastructure
+
+## Objective
+
+Implement the persistence infrastructure defined in the Database Specification.
+
+---
+
+### Task P2.1.1 — Configure Database Engine
+
+#### Implements
+
+- 03_database.md
+
+#### Deliverables
+
+- Database engine configuration
+- Connection management
+- Environment configuration
+
+#### Acceptance Criteria
+
+- Database connection established.
+- Configuration supports development and production.
+- Connection pooling operational.
+
+#### Status
+
+Planned
+
+---
+
+### Task P2.1.2 — Configure ORM
+
+#### Implements
+
+- 03_database.md
+
+#### Deliverables
+
+- ORM configuration
+- Base entity
+- Metadata configuration
+
+#### Acceptance Criteria
+
+- ORM initialized.
+- Models discoverable.
+- Schema generation functional.
+
+#### Status
+
+Planned
+
+---
+
+### Task P2.1.3 — Configure Migration Framework
+
+#### Implements
+
+- 03_database.md
+
+#### Deliverables
+
+- Alembic configuration
+- Initial migration
+- Migration scripts
+
+#### Acceptance Criteria
+
+- Database migrations execute successfully.
+- Schema versioning operational.
+
+#### Status
+
+Planned
+
+---
+
+# Epic 2.2 — Canonical Domain Models
+
+## Objective
+
+Implement the platform's shared domain entities.
+
+These entities are referenced throughout the platform and must remain stable.
+
+---
+
+### Task P2.2.1 — Implement Project Model
+
+#### Implements
+
+- 03_database.md
+
+#### Deliverables
+
+- Project entity
+- Validation rules
+- Serialization
+
+#### Acceptance Criteria
+
+- Entity matches specification.
+- Validation complete.
+- CRUD supported.
+
+---
+
+### Task P2.2.2 — Implement Context Model
+
+#### Implements
+
+- 03_database.md
+- 04_context_engine.md
+
+#### Deliverables
+
+- Context entity
+- Relationships
+- Validation
+
+#### Acceptance Criteria
+
+- Context model satisfies specification.
+- Relationships established.
+
+---
+
+### Task P2.2.3 — Implement Technology Model
+
+#### Implements
+
+- 03_database.md
+- 04_context_engine.md
+
+#### Deliverables
+
+- Technology entity
+- Metadata
+- Validation
+
+#### Acceptance Criteria
+
+- Technology model complete.
+
+---
+
+### Task P2.2.4 — Implement Knowledge Item Model
+
+#### Implements
+
+- 03_database.md
+- 05_knowledge_platform.md
+
+#### Deliverables
+
+- KnowledgeItem entity
+- Metadata
+- Relationships
+
+#### Acceptance Criteria
+
+- Knowledge repository model implemented.
+
+---
+
+### Task P2.2.5 — Implement Evidence Package Model
+
+#### Implements
+
+- 03_database.md
+- 06_retrieval_platform.md
+
+#### Deliverables
+
+- EvidencePackage entity
+- Evidence references
+- Metadata
+
+#### Acceptance Criteria
+
+- Evidence package model complete.
+
+---
+
+### Task P2.2.6 — Implement Migration Intelligence Model
+
+#### Implements
+
+- 03_database.md
+- 08_migration_engine.md
+
+#### Deliverables
+
+- MigrationIntelligence entity
+- Recommendation model
+- Confidence metadata
+
+#### Acceptance Criteria
+
+- Migration Intelligence artifact implemented.
+
+---
+
+### Task P2.2.7 — Implement Persona Intelligence Model
+
+#### Implements
+
+- 03_database.md
+- 09_persona_engine.md
+
+#### Deliverables
+
+- PersonaIntelligence entity
+- Persona metadata
+
+#### Acceptance Criteria
+
+- Persona model complete.
+
+---
+
+# Epic 2.3 — Repository Layer
+
+## Objective
+
+Implement repositories for all canonical entities.
+
+---
+
+### Task P2.3.1 — Project Repository
+
+### Task P2.3.2 — Context Repository
+
+### Task P2.3.3 — Knowledge Repository
+
+### Task P2.3.4 — Evidence Repository
+
+### Task P2.3.5 — Migration Repository
+
+### Task P2.3.6 — Persona Repository
+
+#### Deliverables
+
+Each repository should provide:
+
+- Create
+- Read
+- Update
+- Delete
+- Search
+- Pagination
+- Filtering
+
+#### Acceptance Criteria
+
+- CRUD operations implemented.
+- Repository interfaces consistent.
+- Transactions supported.
+
+---
+
+# Epic 2.4 — Shared Validation Framework
+
+## Objective
+
+Create reusable validation infrastructure.
+
+---
+
+### Task P2.4.1 — Entity Validation
+
+### Task P2.4.2 — Business Rule Validation
+
+### Task P2.4.3 — Relationship Validation
+
+### Task P2.4.4 — Serialization Validation
+
+#### Acceptance Criteria
+
+- Invalid entities rejected.
+- Validation reusable across platform.
+
+---
+
+# Epic 2.5 — Shared Services
+
+## Objective
+
+Implement platform-wide shared services.
+
+---
+
+### Task P2.5.1 — Identifier Generation
+
+### Task P2.5.2 — Timestamp Management
+
+### Task P2.5.3 — Audit Metadata
+
+### Task P2.5.4 — Version Management
+
+### Task P2.5.5 — Soft Delete Support
+
+#### Acceptance Criteria
+
+- Shared services reusable.
+- Consistent across entities.
+
+---
+
+# Epic 2.6 — Testing
+
+## Objective
+
+Validate persistence layer.
+
+---
+
+### Task P2.6.1 — Repository Tests
+
+### Task P2.6.2 — Entity Tests
+
+### Task P2.6.3 — Migration Tests
+
+### Task P2.6.4 — Performance Tests
+
+### Task P2.6.5 — Transaction Tests
+
+#### Acceptance Criteria
+
+- Repository coverage >90%.
+- Migration tests pass.
+- Transactions validated.
+
+---
+
+# Phase 2 Completion Criteria
+
+Phase 2 is complete when:
+
+- Database infrastructure operational.
+- ORM configured.
+- Migration framework operational.
+- Canonical entities implemented.
+- Repository layer complete.
+- Validation framework operational.
+- Shared services implemented.
+- Persistence tests passing.
+- All domain models conform to the architectural specifications.
+
+---
+
+# Phase 2 Deliverables
+
+Upon completion, the platform provides:
+
+- Stable database schema
+- Canonical domain entities
+- Repository layer
+- Validation framework
+- Shared persistence services
+- Migration infrastructure
+- Fully tested persistence layer
+
+This phase establishes the shared foundation required by every intelligence subsystem within the Migration Intelligence Platform.
+# Part 3C — Phase 3: Context Intelligence Platform
+
+## Overview
+
+The Context Intelligence Platform is responsible for transforming raw migration artifacts into structured, validated, and enriched context that can be consumed by downstream intelligence services.
+
+This phase implements the complete context acquisition pipeline defined in the Context Intelligence Engine specification.
+
+The platform should be capable of ingesting artifacts from supported connectors, extracting relevant migration information, validating the extracted data, enriching the resulting context, and producing the canonical **Context Model**.
+
+No migration recommendations are generated during this phase.
+
+The sole responsibility of this phase is to produce accurate and reusable migration context.
+
+---
+
+# Epic 3.1 — Context Ingestion Pipeline
+
+## Objective
+
+Implement the ingestion pipeline responsible for accepting migration artifacts from the Connector Framework and preparing them for analysis.
+
+---
+
+### Task P3.1.1 — Artifact Intake Service
+
+#### Objective
+
+Implement the service responsible for receiving migration artifacts from supported connectors.
+
+#### Implements
+
+- 04_context_engine.md
+- 07_connector_framework.md
+
+#### Dependencies
+
+- Phase 2 complete
+
+#### Deliverables
+
+- Artifact intake service
+- Upload validation
+- Connector integration interface
+- Job initialization
+
+#### Acceptance Criteria
+
+- Supported artifacts accepted successfully.
+- Unsupported artifacts rejected.
+- Intake metadata recorded.
+- Processing job created.
+
+#### Estimated Complexity
+
+Medium
+
+#### Parallelization
+
+Can be developed alongside P3.1.2.
+
+#### Status
+
+Planned
+
+---
+
+### Task P3.1.2 — Artifact Normalization
+
+#### Objective
+
+Normalize incoming artifacts into the canonical internal representation.
+
+#### Implements
+
+- 04_context_engine.md
+
+#### Deliverables
+
+- File normalization
+- Encoding normalization
+- Metadata extraction
+- Canonical artifact generation
+
+#### Acceptance Criteria
+
+- All supported inputs converted consistently.
+- Metadata preserved.
+- Canonical representation generated.
+
+#### Estimated Complexity
+
+Medium
+
+#### Parallelization
+
+Independent after intake service.
+
+#### Status
+
+Planned
+
+---
+
+# Epic 3.2 — Context Extraction
+
+## Objective
+
+Extract structured migration information from normalized artifacts.
+
+---
+
+### Task P3.2.1 — Technology Discovery
+
+#### Implements
+
+- 04_context_engine.md
+
+#### Deliverables
+
+- Technology detector
+- Framework detection
+- Language detection
+- Version extraction
+
+#### Acceptance Criteria
+
+- Technologies correctly identified.
+- Versions extracted where available.
+- Confidence scores recorded.
+
+#### Estimated Complexity
+
+Large
+
+---
+
+### Task P3.2.2 — Dependency Analysis
+
+#### Deliverables
+
+- Dependency parser
+- Relationship graph
+- External dependency detection
+
+#### Acceptance Criteria
+
+- Dependency graph generated.
+- Relationships preserved.
+
+#### Estimated Complexity
+
+Large
+
+---
+
+### Task P3.2.3 — Configuration Extraction
+
+#### Deliverables
+
+- Configuration parser
+- Environment extraction
+- Infrastructure metadata
+
+#### Acceptance Criteria
+
+- Configuration artifacts extracted.
+- Environment settings identified.
+
+---
+
+### Task P3.2.4 — Architecture Discovery
+
+#### Deliverables
+
+- Service identification
+- Module identification
+- Component relationships
+- Architecture graph
+
+#### Acceptance Criteria
+
+- Architecture model generated.
+- Component relationships preserved.
+
+---
+
+# Epic 3.3 — Context Validation
+
+## Objective
+
+Validate extracted context before persistence.
+
+---
+
+### Task P3.3.1 — Schema Validation
+
+#### Deliverables
+
+- Schema validator
+- Required field validation
+- Constraint validation
+
+#### Acceptance Criteria
+
+- Invalid context rejected.
+- Validation errors reported.
+
+---
+
+### Task P3.3.2 — Consistency Validation
+
+#### Deliverables
+
+- Relationship validation
+- Cross-reference validation
+- Duplicate detection
+
+#### Acceptance Criteria
+
+- Context internally consistent.
+- Duplicate entities identified.
+
+---
+
+### Task P3.3.3 — Confidence Assessment
+
+#### Deliverables
+
+- Confidence calculation
+- Extraction quality metrics
+
+#### Acceptance Criteria
+
+- Confidence score generated.
+- Low-confidence results flagged.
+
+---
+
+# Epic 3.4 — Context Enrichment
+
+## Objective
+
+Enhance validated context with additional metadata.
+
+---
+
+### Task P3.4.1 — Metadata Enrichment
+
+#### Deliverables
+
+- Metadata generation
+- Classification
+- Tagging
+
+#### Acceptance Criteria
+
+- Context enriched.
+- Metadata complete.
+
+---
+
+### Task P3.4.2 — Relationship Enrichment
+
+#### Deliverables
+
+- Relationship inference
+- Context linking
+
+#### Acceptance Criteria
+
+- Additional relationships inferred.
+- Graph updated.
+
+---
+
+### Task P3.4.3 — Context Scoring
+
+#### Deliverables
+
+- Completeness scoring
+- Quality metrics
+
+#### Acceptance Criteria
+
+- Quality score generated.
+- Missing information identified.
+
+---
+
+# Epic 3.5 — Context Persistence
+
+## Objective
+
+Persist validated Context Models.
+
+---
+
+### Task P3.5.1 — Context Repository Integration
+
+#### Implements
+
+- 04_context_engine.md
+- 03_database.md
+
+#### Deliverables
+
+- Repository integration
+- Persistence workflow
+
+#### Acceptance Criteria
+
+- Context stored successfully.
+- Relationships preserved.
+
+---
+
+### Task P3.5.2 — Version Management
+
+#### Deliverables
+
+- Context versioning
+- Change tracking
+- History management
+
+#### Acceptance Criteria
+
+- Multiple context versions supported.
+- History maintained.
+
+---
+
+# Epic 3.6 — Testing
+
+## Objective
+
+Validate the complete Context Intelligence Platform.
+
+---
+
+### Task P3.6.1 — Extraction Tests
+
+### Task P3.6.2 — Validation Tests
+
+### Task P3.6.3 — Repository Tests
+
+### Task P3.6.4 — Performance Tests
+
+### Task P3.6.5 — End-to-End Context Pipeline Tests
+
+#### Acceptance Criteria
+
+- Extraction accuracy verified.
+- Validation successful.
+- Performance targets achieved.
+- Complete context pipeline operational.
+
+---
+
+# Phase 3 Completion Criteria
+
+Phase 3 is complete when:
+
+- Migration artifacts can be ingested from supported connectors.
+- Artifacts are normalized into the canonical representation.
+- Technologies, dependencies, configurations, and architectural information are extracted.
+- Extracted context passes validation.
+- Context is enriched with metadata and relationships.
+- Canonical Context Models are persisted.
+- Version history is maintained.
+- End-to-end context processing is fully operational.
+- All acceptance tests pass successfully.
+
+---
+
+# Phase 3 Deliverables
+
+Upon completion, the platform provides:
+
+- Artifact ingestion pipeline
+- Context extraction engine
+- Validation framework
+- Context enrichment services
+- Context persistence
+- Version management
+- Fully tested Context Intelligence Platform
+
+The resulting Context Models become the primary input to the Organizational Knowledge Platform implemented in Phase 4.
+# Part 3D — Phase 4: Organizational Knowledge Platform
+
+## Overview
+
+The Organizational Knowledge Platform is responsible for transforming validated Context Models into structured, reusable organizational knowledge.
+
+Unlike the Context Intelligence Platform, which extracts information from migration artifacts, the Organizational Knowledge Platform manages knowledge throughout its lifecycle.
+
+Its responsibilities include:
+
+- Knowledge creation
+- Knowledge organization
+- Metadata management
+- Versioning
+- Relationship management
+- Search indexing
+- Knowledge governance
+- Knowledge lifecycle management
+
+The output of this phase is a continuously evolving organizational knowledge repository that serves as the authoritative knowledge source for downstream intelligence services.
+
+This phase does **not** perform retrieval or migration reasoning.
+
+Its sole purpose is to manage organizational knowledge.
+
+---
+
+# Epic 4.1 — Knowledge Repository
+
+## Objective
+
+Implement the central repository responsible for storing and managing all organizational knowledge.
+
+---
+
+### Task P4.1.1 — Knowledge Repository Service
+
+#### Implements
+
+- 05_knowledge_platform.md
+
+#### Dependencies
+
+- Phase 2
+- Phase 3
+
+#### Deliverables
+
+- Knowledge repository
+- Repository interface
+- CRUD operations
+- Repository validation
+
+#### Acceptance Criteria
+
+- Knowledge Items persisted successfully.
+- CRUD operations functional.
+- Repository follows architectural contracts.
+
+#### Estimated Complexity
+
+Large
+
+#### Status
+
+Planned
+
+---
+
+### Task P4.1.2 — Knowledge Storage Strategy
+
+#### Deliverables
+
+- Storage abstraction
+- Repository adapters
+- Storage optimization
+
+#### Acceptance Criteria
+
+- Storage implementation replaceable.
+- Repository independent of storage engine.
+
+#### Estimated Complexity
+
+Medium
+
+---
+
+### Task P4.1.3 — Knowledge Versioning
+
+#### Deliverables
+
+- Version history
+- Change tracking
+- Rollback support
+
+#### Acceptance Criteria
+
+- Multiple versions supported.
+- Previous versions recoverable.
+
+---
+
+# Epic 4.2 — Knowledge Organization
+
+## Objective
+
+Organize knowledge into a structured, navigable knowledge graph.
+
+---
+
+### Task P4.2.1 — Knowledge Classification
+
+#### Deliverables
+
+- Classification engine
+- Category assignment
+- Taxonomy support
+
+#### Acceptance Criteria
+
+- Knowledge classified automatically.
+- Categories configurable.
+
+---
+
+### Task P4.2.2 — Knowledge Relationships
+
+#### Deliverables
+
+- Relationship graph
+- Parent-child links
+- Cross references
+
+#### Acceptance Criteria
+
+- Relationships preserved.
+- Graph traversable.
+
+---
+
+### Task P4.2.3 — Metadata Management
+
+#### Deliverables
+
+- Metadata schema
+- Tags
+- Labels
+- Ownership metadata
+
+#### Acceptance Criteria
+
+- Metadata complete.
+- Metadata searchable.
+
+---
+
+# Epic 4.3 — Knowledge Indexing
+
+## Objective
+
+Prepare organizational knowledge for efficient retrieval.
+
+---
+
+### Task P4.3.1 — Search Index
+
+#### Deliverables
+
+- Search index
+- Full-text indexing
+- Metadata indexing
+
+#### Acceptance Criteria
+
+- Knowledge searchable.
+- Index updates automatically.
+
+---
+
+### Task P4.3.2 — Semantic Index
+
+#### Deliverables
+
+- Embedding generation
+- Vector index
+- Similarity search support
+
+#### Acceptance Criteria
+
+- Embeddings generated.
+- Semantic lookup operational.
+
+---
+
+### Task P4.3.3 — Incremental Index Updates
+
+#### Deliverables
+
+- Change detection
+- Incremental indexing
+
+#### Acceptance Criteria
+
+- Index updates without full rebuild.
+
+---
+
+# Epic 4.4 — Knowledge Governance
+
+## Objective
+
+Maintain quality and consistency of organizational knowledge.
+
+---
+
+### Task P4.4.1 — Validation Policies
+
+#### Deliverables
+
+- Knowledge validation
+- Quality rules
+- Integrity checks
+
+#### Acceptance Criteria
+
+- Invalid knowledge rejected.
+
+---
+
+### Task P4.4.2 — Duplicate Detection
+
+#### Deliverables
+
+- Duplicate detection
+- Similarity scoring
+- Merge suggestions
+
+#### Acceptance Criteria
+
+- Duplicate knowledge identified.
+- Merge recommendations generated.
+
+---
+
+### Task P4.4.3 — Lifecycle Management
+
+#### Deliverables
+
+- Active state
+- Archived state
+- Deprecated state
+- Deleted state
+
+#### Acceptance Criteria
+
+- Lifecycle transitions managed correctly.
+
+---
+
+# Epic 4.5 — Knowledge Services
+
+## Objective
+
+Provide reusable services for interacting with organizational knowledge.
+
+---
+
+### Task P4.5.1 — Query Service
+
+#### Deliverables
+
+- Knowledge queries
+- Filtering
+- Pagination
+
+#### Acceptance Criteria
+
+- Repository queries operational.
+
+---
+
+### Task P4.5.2 — Recommendation Service
+
+#### Deliverables
+
+- Related knowledge lookup
+- Similar knowledge suggestions
+
+#### Acceptance Criteria
+
+- Related knowledge identified.
+
+---
+
+### Task P4.5.3 — Knowledge Statistics
+
+#### Deliverables
+
+- Repository metrics
+- Category metrics
+- Growth metrics
+
+#### Acceptance Criteria
+
+- Repository statistics available.
+
+---
+
+# Epic 4.6 — Synchronization
+
+## Objective
+
+Synchronize Context Models with organizational knowledge.
+
+---
+
+### Task P4.6.1 — Context Import
+
+#### Deliverables
+
+- Context importer
+- Import validation
+
+#### Acceptance Criteria
+
+- Context Models converted into Knowledge Items.
+
+---
+
+### Task P4.6.2 — Incremental Synchronization
+
+#### Deliverables
+
+- Change detection
+- Incremental synchronization
+
+#### Acceptance Criteria
+
+- Modified Context Models synchronized correctly.
+
+---
+
+### Task P4.6.3 — Conflict Resolution
+
+#### Deliverables
+
+- Conflict detection
+- Resolution policies
+
+#### Acceptance Criteria
+
+- Conflicts detected and resolved consistently.
+
+---
+
+# Epic 4.7 — Testing
+
+## Objective
+
+Validate the Organizational Knowledge Platform.
+
+---
+
+### Task P4.7.1 — Repository Tests
+
+### Task P4.7.2 — Index Tests
+
+### Task P4.7.3 — Governance Tests
+
+### Task P4.7.4 — Synchronization Tests
+
+### Task P4.7.5 — End-to-End Knowledge Pipeline Tests
+
+#### Acceptance Criteria
+
+- Repository validated.
+- Search index operational.
+- Governance policies verified.
+- Synchronization functional.
+- Performance targets achieved.
+
+---
+
+# Phase 4 Completion Criteria
+
+Phase 4 is complete when:
+
+- Knowledge repository operational.
+- Knowledge Items stored successfully.
+- Classification complete.
+- Relationships preserved.
+- Metadata searchable.
+- Search index operational.
+- Semantic index operational.
+- Governance policies enforced.
+- Lifecycle management implemented.
+- Synchronization with Context Models operational.
+- Repository services available.
+- All automated tests passing.
+
+---
+
+# Phase 4 Deliverables
+
+Upon completion, the platform provides:
+
+- Organizational Knowledge Repository
+- Knowledge Graph
+- Metadata Management
+- Search Index
+- Semantic Index
+- Knowledge Governance
+- Lifecycle Management
+- Synchronization Services
+- Repository APIs
+- Fully Tested Knowledge Platform
+
+The Organizational Knowledge Platform becomes the authoritative knowledge source for the Retrieval & Intelligence Platform implemented in Phase 5.
+# Part 3E — Phase 5: Retrieval & Intelligence Platform
+
+## Overview
+
+The Retrieval & Intelligence Platform is responsible for transforming organizational knowledge into actionable migration intelligence.
+
+This phase implements two tightly integrated architectural subsystems:
+
+- Intelligent Retrieval Platform
+- Migration Intelligence Engine
+
+The Intelligent Retrieval Platform discovers, ranks, and assembles evidence relevant to a migration request.
+
+The Migration Intelligence Engine consumes this evidence to perform deterministic analysis, compatibility assessment, migration planning, risk evaluation, and recommendation generation.
+
+Unlike previous phases, this phase produces the platform's first user-facing intelligence artifact:
+
+**Migration Intelligence**
+
+All recommendations generated during this phase must remain evidence-backed, explainable, and fully traceable.
+
+Artificial Intelligence augments deterministic analysis but never replaces it.
+
+---
+
+# Epic 5.1 — Intelligent Retrieval Platform
+
+## Objective
+
+Implement the evidence retrieval pipeline responsible for discovering relevant organizational knowledge.
+
+---
+
+### Task P5.1.1 — Retrieval Request Processor
+
+#### Implements
+
+- 06_retrieval_platform.md
+
+#### Dependencies
+
+- Phase 4 complete
+
+#### Deliverables
+
+- Retrieval request model
+- Query normalization
+- Retrieval pipeline initialization
+
+#### Acceptance Criteria
+
+- Requests normalized successfully.
+- Retrieval jobs initialized.
+- Invalid requests rejected.
+
+#### Estimated Complexity
+
+Medium
+
+#### Status
+
+Planned
+
+---
+
+### Task P5.1.2 — Semantic Retrieval Engine
+
+#### Implements
+
+- 06_retrieval_platform.md
+
+#### Deliverables
+
+- Embedding search
+- Similarity ranking
+- Candidate selection
+
+#### Acceptance Criteria
+
+- Relevant Knowledge Items retrieved.
+- Similarity ranking operational.
+- Retrieval latency within target thresholds.
+
+#### Estimated Complexity
+
+Large
+
+---
+
+### Task P5.1.3 — Metadata Retrieval
+
+#### Deliverables
+
+- Metadata filtering
+- Taxonomy filtering
+- Tag filtering
+
+#### Acceptance Criteria
+
+- Metadata filters applied correctly.
+- Search accuracy improved.
+
+---
+
+### Task P5.1.4 — Hybrid Retrieval Strategy
+
+#### Deliverables
+
+- Keyword search
+- Semantic search
+- Hybrid ranking
+
+#### Acceptance Criteria
+
+- Hybrid retrieval operational.
+- Retrieval quality improved over individual strategies.
+
+---
+
+# Epic 5.2 — Evidence Assembly
+
+## Objective
+
+Transform retrieved knowledge into structured evidence packages.
+
+---
+
+### Task P5.2.1 — Evidence Selection
+
+#### Deliverables
+
+- Candidate filtering
+- Evidence prioritization
+- Duplicate removal
+
+#### Acceptance Criteria
+
+- Only relevant evidence retained.
+- Duplicate evidence removed.
+
+---
+
+### Task P5.2.2 — Evidence Ranking
+
+#### Deliverables
+
+- Confidence ranking
+- Relevance scoring
+- Quality metrics
+
+#### Acceptance Criteria
+
+- Evidence ordered by relevance.
+- Confidence scores generated.
+
+---
+
+### Task P5.2.3 — Evidence Package Builder
+
+#### Implements
+
+- 06_retrieval_platform.md
+
+#### Deliverables
+
+- Evidence Package
+- References
+- Provenance metadata
+
+#### Acceptance Criteria
+
+- Evidence Packages satisfy canonical artifact specification.
+- Source traceability preserved.
+
+---
+
+# Epic 5.3 — Compatibility Analysis
+
+## Objective
+
+Perform deterministic migration compatibility analysis.
+
+---
+
+### Task P5.3.1 — Technology Compatibility
+
+#### Implements
+
+- 08_migration_engine.md
+
+#### Deliverables
+
+- Technology comparison
+- Compatibility matrix
+
+#### Acceptance Criteria
+
+- Technology compatibility calculated accurately.
+
+---
+
+### Task P5.3.2 — Dependency Compatibility
+
+#### Deliverables
+
+- Dependency analysis
+- Breaking change detection
+
+#### Acceptance Criteria
+
+- Dependency conflicts identified.
+
+---
+
+### Task P5.3.3 — Architecture Compatibility
+
+#### Deliverables
+
+- Architecture comparison
+- Pattern identification
+
+#### Acceptance Criteria
+
+- Architectural incompatibilities detected.
+
+---
+
+### Task P5.3.4 — Environment Compatibility
+
+#### Deliverables
+
+- Runtime comparison
+- Infrastructure compatibility
+
+#### Acceptance Criteria
+
+- Environment constraints identified.
+
+---
+
+# Epic 5.4 — Migration Intelligence Engine
+
+## Objective
+
+Generate explainable migration intelligence.
+
+---
+
+### Task P5.4.1 — Migration Opportunity Analysis
+
+#### Deliverables
+
+- Opportunity identification
+- Modernization candidates
+
+#### Acceptance Criteria
+
+- Migration opportunities identified.
+
+---
+
+### Task P5.4.2 — Risk Assessment
+
+#### Deliverables
+
+- Risk analysis
+- Risk scoring
+- Mitigation recommendations
+
+#### Acceptance Criteria
+
+- Migration risks identified and classified.
+
+---
+
+### Task P5.4.3 — Migration Strategy Generation
+
+#### Deliverables
+
+- Migration strategies
+- Execution options
+- Alternative approaches
+
+#### Acceptance Criteria
+
+- Multiple migration strategies generated.
+
+---
+
+### Task P5.4.4 — Recommendation Engine
+
+#### Implements
+
+- 08_migration_engine.md
+
+#### Deliverables
+
+- Recommendations
+- Justifications
+- Supporting evidence
+
+#### Acceptance Criteria
+
+- Recommendations supported by evidence.
+- Justifications generated.
+
+---
+
+### Task P5.4.5 — Confidence Assessment
+
+#### Deliverables
+
+- Confidence calculation
+- Recommendation quality metrics
+
+#### Acceptance Criteria
+
+- Confidence score assigned to every recommendation.
+
+---
+
+# Epic 5.5 — Explainability
+
+## Objective
+
+Ensure every recommendation remains transparent and traceable.
+
+---
+
+### Task P5.5.1 — Evidence Traceability
+
+#### Deliverables
+
+- Evidence references
+- Source mapping
+
+#### Acceptance Criteria
+
+- Every recommendation references supporting evidence.
+
+---
+
+### Task P5.5.2 — Decision Explanation
+
+#### Deliverables
+
+- Decision rationale
+- Explanation model
+
+#### Acceptance Criteria
+
+- Recommendation reasoning available for inspection.
+
+---
+
+### Task P5.5.3 — Confidence Explanation
+
+#### Deliverables
+
+- Confidence breakdown
+- Supporting factors
+
+#### Acceptance Criteria
+
+- Confidence calculations explainable.
+
+---
+
+# Epic 5.6 — Migration Intelligence Persistence
+
+## Objective
+
+Persist generated Migration Intelligence artifacts.
+
+---
+
+### Task P5.6.1 — Intelligence Repository
+
+#### Deliverables
+
+- Repository integration
+- Persistence workflow
+
+#### Acceptance Criteria
+
+- Migration Intelligence stored successfully.
+
+---
+
+### Task P5.6.2 — Intelligence Versioning
+
+#### Deliverables
+
+- Version history
+- Change tracking
+
+#### Acceptance Criteria
+
+- Multiple intelligence versions maintained.
+
+---
+
+# Epic 5.7 — Testing
+
+## Objective
+
+Validate the Retrieval & Intelligence Platform.
+
+---
+
+### Task P5.7.1 — Retrieval Accuracy Tests
+
+### Task P5.7.2 — Compatibility Analysis Tests
+
+### Task P5.7.3 — Recommendation Tests
+
+### Task P5.7.4 — Explainability Tests
+
+### Task P5.7.5 — End-to-End Intelligence Pipeline Tests
+
+#### Acceptance Criteria
+
+- Retrieval quality validated.
+- Recommendations verified.
+- Explainability complete.
+- Performance targets achieved.
+- End-to-end intelligence generation operational.
+
+---
+
+# Phase 5 Completion Criteria
+
+Phase 5 is complete when:
+
+- Intelligent Retrieval Platform operational.
+- Evidence Packages generated successfully.
+- Compatibility analysis implemented.
+- Migration opportunities identified.
+- Risk assessment operational.
+- Migration strategies generated.
+- Evidence-backed recommendations available.
+- Confidence scores calculated.
+- Explainability implemented.
+- Migration Intelligence persisted.
+- All automated tests passing.
+
+---
+
+# Phase 5 Deliverables
+
+Upon completion, the platform provides:
+
+- Intelligent Retrieval Engine
+- Evidence Assembly Pipeline
+- Compatibility Analysis Engine
+- Migration Intelligence Engine
+- Recommendation Engine
+- Risk Assessment Services
+- Explainability Framework
+- Migration Intelligence Repository
+- Fully Tested Retrieval & Intelligence Platform
+
+The resulting **Migration Intelligence** artifacts become the primary input to the AI & Persona Services implemented in Phase 6.
+# Part 3F — Phase 6: AI & Persona Services
+
+## Overview
+
+The AI & Persona Services layer is responsible for transforming Migration Intelligence into stakeholder-specific outputs while preserving evidence traceability and architectural integrity.
+
+Unlike the Migration Intelligence Engine, this phase does not perform migration analysis.
+
+Instead, it adapts existing intelligence for different audiences, orchestrates AI-assisted workflows, and manages interactions with Large Language Models (LLMs).
+
+The responsibilities of this phase include:
+
+- Persona adaptation
+- AI orchestration
+- Prompt management
+- Structured AI responses
+- Model abstraction
+- Conversation management
+- AI workflow coordination
+- Response validation
+
+Every AI-generated response must remain grounded in the Migration Intelligence artifacts produced during Phase 5.
+
+AI augments intelligence.
+
+It never replaces deterministic migration analysis.
+
+---
+
+# Epic 6.1 — AI Provider Framework
+
+## Objective
+
+Implement an abstraction layer that supports multiple LLM providers without coupling platform logic to any specific model.
+
+---
+
+### Task P6.1.1 — Provider Interface
+
+#### Implements
+
+- 10_llm_engine.md
+
+#### Dependencies
+
+- Phase 5 complete
+
+#### Deliverables
+
+- Provider interface
+- Request model
+- Response model
+
+#### Acceptance Criteria
+
+- Provider interface independent of implementation.
+- Multiple providers supported.
+
+#### Estimated Complexity
+
+Medium
+
+#### Status
+
+Planned
+
+---
+
+### Task P6.1.2 — Provider Implementations
+
+#### Deliverables
+
+- OpenAI-compatible provider
+- Local model provider
+- OpenRouter provider
+- Mock provider
+
+#### Acceptance Criteria
+
+- Providers interchangeable.
+- Configuration-driven selection supported.
+
+---
+
+### Task P6.1.3 — Provider Management
+
+#### Deliverables
+
+- Provider factory
+- Configuration loader
+- Health checks
+
+#### Acceptance Criteria
+
+- Active provider selected dynamically.
+- Provider availability monitored.
+
+---
+
+# Epic 6.2 — Prompt Management
+
+## Objective
+
+Manage prompts as reusable, versioned assets.
+
+---
+
+### Task P6.2.1 — Prompt Repository
+
+#### Implements
+
+- 10_llm_engine.md
+
+#### Deliverables
+
+- Prompt storage
+- Versioning
+- Metadata
+
+#### Acceptance Criteria
+
+- Prompts version controlled.
+- Prompts retrievable.
+
+---
+
+### Task P6.2.2 — Prompt Rendering
+
+#### Deliverables
+
+- Variable substitution
+- Template rendering
+- Prompt validation
+
+#### Acceptance Criteria
+
+- Prompts rendered successfully.
+- Missing variables detected.
+
+---
+
+### Task P6.2.3 — Prompt Versioning
+
+#### Deliverables
+
+- Version history
+- Rollback support
+
+#### Acceptance Criteria
+
+- Previous prompt versions recoverable.
+
+---
+
+# Epic 6.3 — AI Workflow Orchestration
+
+## Objective
+
+Coordinate interactions between the platform and LLM providers.
+
+---
+
+### Task P6.3.1 — Request Builder
+
+#### Deliverables
+
+- Prompt assembly
+- Context injection
+- Evidence injection
+
+#### Acceptance Criteria
+
+- Requests contain only approved context.
+- Evidence traceability preserved.
+
+---
+
+### Task P6.3.2 — AI Execution Service
+
+#### Deliverables
+
+- Provider invocation
+- Retry handling
+- Timeout management
+
+#### Acceptance Criteria
+
+- Requests executed reliably.
+- Failures handled gracefully.
+
+---
+
+### Task P6.3.3 — Structured Output Validation
+
+#### Deliverables
+
+- Schema validation
+- JSON validation
+- Output repair
+
+#### Acceptance Criteria
+
+- Responses conform to schema.
+- Invalid outputs rejected or repaired.
+
+---
+
+# Epic 6.4 — Persona Adaptation
+
+## Objective
+
+Adapt Migration Intelligence for different stakeholder personas.
+
+---
+
+### Task P6.4.1 — Persona Registry
+
+#### Implements
+
+- 09_persona_engine.md
+
+#### Deliverables
+
+- Persona definitions
+- Persona metadata
+- Configuration
+
+#### Acceptance Criteria
+
+- Personas configurable.
+- Registry extensible.
+
+---
+
+### Task P6.4.2 — Content Adaptation Engine
+
+#### Deliverables
+
+- Executive adaptation
+- Architect adaptation
+- Developer adaptation
+- Project manager adaptation
+
+#### Acceptance Criteria
+
+- Same intelligence adapted appropriately.
+- No evidence lost during adaptation.
+
+---
+
+### Task P6.4.3 — Persona Intelligence Generation
+
+#### Deliverables
+
+- Persona Intelligence artifacts
+- Audience-specific summaries
+- Recommendations
+
+#### Acceptance Criteria
+
+- Persona Intelligence generated successfully.
+- Traceability maintained.
+
+---
+
+# Epic 6.5 — Conversation Services
+
+## Objective
+
+Support conversational interaction with Migration Intelligence.
+
+---
+
+### Task P6.5.1 — Conversation Context
+
+#### Deliverables
+
+- Session management
+- Conversation memory
+- Context tracking
+
+#### Acceptance Criteria
+
+- Conversation state maintained.
+
+---
+
+### Task P6.5.2 — Follow-up Question Handling
+
+#### Deliverables
+
+- Context reuse
+- Follow-up processing
+
+#### Acceptance Criteria
+
+- Follow-up questions answered using existing intelligence.
+
+---
+
+### Task P6.5.3 — Citation Support
+
+#### Deliverables
+
+- Evidence citations
+- Source references
+
+#### Acceptance Criteria
+
+- Every conversational response includes supporting evidence where applicable.
+
+---
+
+# Epic 6.6 — Safety & Quality Controls
+
+## Objective
+
+Ensure AI responses remain reliable, explainable, and compliant.
+
+---
+
+### Task P6.6.1 — Hallucination Prevention
+
+#### Deliverables
+
+- Evidence grounding
+- Unsupported claim detection
+
+#### Acceptance Criteria
+
+- Unsupported recommendations prevented.
+
+---
+
+### Task P6.6.2 — Response Validation
+
+#### Deliverables
+
+- Consistency checks
+- Completeness checks
+
+#### Acceptance Criteria
+
+- Responses validated before delivery.
+
+---
+
+### Task P6.6.3 — AI Audit Logging
+
+#### Deliverables
+
+- Prompt logging
+- Response logging
+- Model metadata
+- Token usage
+
+#### Acceptance Criteria
+
+- AI interactions auditable.
+- Logs searchable.
+
+---
+
+# Epic 6.7 — Testing
+
+## Objective
+
+Validate AI orchestration and persona adaptation.
+
+---
+
+### Task P6.7.1 — Provider Tests
+
+### Task P6.7.2 — Prompt Rendering Tests
+
+### Task P6.7.3 — Persona Adaptation Tests
+
+### Task P6.7.4 — Structured Output Tests
+
+### Task P6.7.5 — End-to-End AI Workflow Tests
+
+#### Acceptance Criteria
+
+- Provider abstraction verified.
+- Persona adaptation validated.
+- Structured outputs conform to schema.
+- AI workflows operational.
+
+---
+
+# Phase 6 Completion Criteria
+
+Phase 6 is complete when:
+
+- Multiple LLM providers are supported.
+- Prompt management operational.
+- AI orchestration services implemented.
+- Persona adaptation operational.
+- Structured outputs validated.
+- Conversation services functional.
+- AI responses grounded in Migration Intelligence.
+- Audit logging implemented.
+- All automated tests passing.
+
+---
+
+# Phase 6 Deliverables
+
+Upon completion, the platform provides:
+
+- AI Provider Framework
+- Prompt Management System
+- AI Orchestration Engine
+- Persona Adaptation Engine
+- Conversation Services
+- Structured Output Validation
+- Safety & Quality Controls
+- AI Audit Logging
+- Fully Tested AI Services
+
+These services transform Migration Intelligence into audience-specific, explainable outputs that can be consumed through the Backend Platform implemented in Phase 7.
+# Part 3G — Phase 7: Backend Platform
+
+## Overview
+
+The Backend Platform serves as the orchestration layer for the Migration Intelligence Platform.
+
+Unlike the Context Engine, Knowledge Platform, or Migration Intelligence Engine, the backend does not own domain intelligence.
+
+Instead, it coordinates workflows, exposes platform capabilities through stable APIs, enforces authentication and authorization, manages long-running operations, and provides a consistent interface between platform services and the Workspace Experience.
+
+The backend is responsible for:
+
+- API management
+- Workflow orchestration
+- Project lifecycle management
+- Authentication & authorization
+- Job execution
+- Event coordination
+- File management
+- System administration
+- Platform monitoring
+
+The backend must never duplicate business logic implemented by specialized platform components.
+
+Its primary responsibility is coordination.
+
+---
+
+# Epic 7.1 — Project Management
+
+## Objective
+
+Implement services responsible for managing migration projects throughout their lifecycle.
+
+---
+
+### Task P7.1.1 — Project API
+
+#### Implements
+
+- 11_backend.md
+
+#### Dependencies
+
+- Phase 2 complete
+
+#### Deliverables
+
+- Create Project API
+- Update Project API
+- Delete Project API
+- Project retrieval API
+
+#### Acceptance Criteria
+
+- Projects created successfully.
+- Validation implemented.
+- CRUD operations functional.
+
+#### Estimated Complexity
+
+Medium
+
+---
+
+### Task P7.1.2 — Project Configuration
+
+#### Deliverables
+
+- Project settings
+- Technology profiles
+- Migration preferences
+
+#### Acceptance Criteria
+
+- Project configuration persisted.
+- Configuration editable.
+
+---
+
+### Task P7.1.3 — Project Lifecycle
+
+#### Deliverables
+
+- Status management
+- Archive support
+- Project history
+
+#### Acceptance Criteria
+
+- Lifecycle transitions validated.
+
+---
+
+# Epic 7.2 — Workflow Orchestration
+
+## Objective
+
+Coordinate execution across platform services.
+
+---
+
+### Task P7.2.1 — Workflow Engine
+
+#### Implements
+
+- 11_backend.md
+
+#### Deliverables
+
+- Workflow coordinator
+- Execution pipeline
+- Dependency management
+
+#### Acceptance Criteria
+
+- Workflows execute sequentially.
+- Dependencies respected.
+
+---
+
+### Task P7.2.2 — Long-Running Jobs
+
+#### Deliverables
+
+- Background jobs
+- Queue management
+- Progress tracking
+
+#### Acceptance Criteria
+
+- Jobs execute asynchronously.
+- Progress visible.
+
+---
+
+### Task P7.2.3 — Workflow Recovery
+
+#### Deliverables
+
+- Retry policies
+- Failure recovery
+- Job resumption
+
+#### Acceptance Criteria
+
+- Failed workflows recover safely.
+
+---
+
+# Epic 7.3 — API Platform
+
+## Objective
+
+Expose platform capabilities through consistent REST APIs.
+
+---
+
+### Task P7.3.1 — API Gateway
+
+#### Deliverables
+
+- API routing
+- Versioning
+- Middleware
+
+#### Acceptance Criteria
+
+- APIs versioned.
+- Middleware operational.
+
+---
+
+### Task P7.3.2 — Request Validation
+
+#### Deliverables
+
+- Schema validation
+- Input sanitization
+- Error responses
+
+#### Acceptance Criteria
+
+- Invalid requests rejected.
+
+---
+
+### Task P7.3.3 — Response Standardization
+
+#### Deliverables
+
+- Standard response model
+- Pagination
+- Error format
+
+#### Acceptance Criteria
+
+- Responses consistent across APIs.
+
+---
+
+# Epic 7.4 — Authentication & Authorization
+
+## Objective
+
+Secure platform access.
+
+---
+
+### Task P7.4.1 — Authentication
+
+#### Deliverables
+
+- Login
+- Token management
+- Session handling
+
+#### Acceptance Criteria
+
+- Users authenticated securely.
+
+---
+
+### Task P7.4.2 — Authorization
+
+#### Deliverables
+
+- Roles
+- Permissions
+- Access policies
+
+#### Acceptance Criteria
+
+- Access enforced correctly.
+
+---
+
+### Task P7.4.3 — Audit Logging
+
+#### Deliverables
+
+- Security logs
+- Access logs
+- Activity logs
+
+#### Acceptance Criteria
+
+- User activity traceable.
+
+---
+
+# Epic 7.5 — File & Artifact Management
+
+## Objective
+
+Manage project artifacts and uploaded files.
+
+---
+
+### Task P7.5.1 — File Upload Service
+
+#### Deliverables
+
+- Upload endpoints
+- Validation
+- Storage integration
+
+#### Acceptance Criteria
+
+- Files uploaded successfully.
+
+---
+
+### Task P7.5.2 — Artifact Repository
+
+#### Deliverables
+
+- Artifact storage
+- Retrieval
+- Versioning
+
+#### Acceptance Criteria
+
+- Artifacts managed consistently.
+
+---
+
+### Task P7.5.3 — Cleanup Services
+
+#### Deliverables
+
+- Retention policies
+- Cleanup jobs
+
+#### Acceptance Criteria
+
+- Expired artifacts removed automatically.
+
+---
+
+# Epic 7.6 — Platform Administration
+
+## Objective
+
+Support operational management of the platform.
+
+---
+
+### Task P7.6.1 — Health Monitoring
+
+#### Deliverables
+
+- Health endpoints
+- Dependency checks
+
+#### Acceptance Criteria
+
+- Platform health observable.
+
+---
+
+### Task P7.6.2 — Configuration Management
+
+#### Deliverables
+
+- Runtime configuration
+- Feature flags
+
+#### Acceptance Criteria
+
+- Configuration reload supported.
+
+---
+
+### Task P7.6.3 — Metrics & Telemetry
+
+#### Deliverables
+
+- Performance metrics
+- API metrics
+- Usage statistics
+
+#### Acceptance Criteria
+
+- Operational metrics available.
+
+---
+
+# Epic 7.7 — Backend Testing
+
+## Objective
+
+Validate backend orchestration.
+
+---
+
+### Task P7.7.1 — API Tests
+
+### Task P7.7.2 — Workflow Tests
+
+### Task P7.7.3 — Security Tests
+
+### Task P7.7.4 — Performance Tests
+
+### Task P7.7.5 — End-to-End Backend Tests
+
+#### Acceptance Criteria
+
+- APIs validated.
+- Workflow orchestration verified.
+- Authentication operational.
+- Performance targets achieved.
+
+---
+
+# Phase 7 Completion Criteria
+
+Phase 7 is complete when:
+
+- Project management services operational.
+- Workflow orchestration implemented.
+- Stable REST APIs available.
+- Authentication and authorization enforced.
+- File management operational.
+- Platform administration services available.
+- Health monitoring implemented.
+- Background job processing operational.
+- All automated backend tests passing.
+
+---
+
+# Phase 7 Deliverables
+
+Upon completion, the platform provides:
+
+- Project Management APIs
+- Workflow Engine
+- REST API Platform
+- Authentication & Authorization
+- File Management Services
+- Administration APIs
+- Monitoring & Telemetry
+- Background Job Infrastructure
+- Fully Tested Backend Platform
+
+The Backend Platform exposes the complete intelligence pipeline through stable APIs that can be consumed by the Workspace Experience implemented in Phase 8.
+# Part 3H — Phase 8: Workspace Experience
+
+## Overview
+
+The Workspace Experience provides the primary interface through which users interact with the Migration Intelligence Platform.
+
+Unlike previous phases, which focus on platform capabilities, this phase focuses on delivering complete user workflows.
+
+The Workspace does not perform migration reasoning, knowledge management, or AI orchestration.
+
+Instead, it enables users to initiate workflows, visualize intelligence, review evidence, collaborate with team members, and manage migration projects through an intuitive interface.
+
+The Workspace consumes services exposed by the Backend Platform while respecting the architectural separation between presentation and business logic.
+
+The Workspace is responsible for:
+
+- Project management
+- Migration workflow execution
+- Knowledge exploration
+- Intelligence visualization
+- Evidence inspection
+- Collaboration
+- User preferences
+- Notification handling
+
+---
+
+# Epic 8.1 — Project Workspace
+
+## Objective
+
+Provide users with a centralized workspace for creating, managing, and monitoring migration projects.
+
+---
+
+### Task P8.1.1 — Project Dashboard
+
+#### Implements
+
+- 12_frontend.md
+- 13_workspace.md
+
+#### Dependencies
+
+- Phase 7 complete
+
+#### Deliverables
+
+- Project dashboard
+- Project list
+- Search
+- Filtering
+
+#### Acceptance Criteria
+
+- Projects displayed correctly.
+- Search and filtering operational.
+- Dashboard responsive.
+
+#### Estimated Complexity
+
+Medium
+
+#### Status
+
+Planned
+
+---
+
+### Task P8.1.2 — Project Creation Workflow
+
+#### Deliverables
+
+- Create project wizard
+- Configuration forms
+- Validation
+
+#### Acceptance Criteria
+
+- New projects created successfully.
+- Validation errors displayed clearly.
+
+---
+
+### Task P8.1.3 — Project Overview
+
+#### Deliverables
+
+- Project summary
+- Status tracking
+- Progress visualization
+
+#### Acceptance Criteria
+
+- Project information synchronized with backend.
+
+---
+
+# Epic 8.2 — Artifact Analysis Workflow
+
+## Objective
+
+Enable users to upload migration artifacts and initiate context analysis.
+
+---
+
+### Task P8.2.1 — Artifact Upload
+
+#### Deliverables
+
+- File upload
+- Drag-and-drop support
+- Upload progress
+
+#### Acceptance Criteria
+
+- Supported files uploaded successfully.
+- Upload progress displayed.
+
+---
+
+### Task P8.2.2 — Analysis Workflow
+
+#### Deliverables
+
+- Analysis trigger
+- Workflow progress
+- Status updates
+
+#### Acceptance Criteria
+
+- Users can initiate analysis.
+- Processing status visible.
+
+---
+
+### Task P8.2.3 — Context Review
+
+#### Deliverables
+
+- Context visualization
+- Validation feedback
+- Extracted technologies
+
+#### Acceptance Criteria
+
+- Extracted context displayed accurately.
+
+---
+
+# Epic 8.3 — Knowledge Exploration
+
+## Objective
+
+Allow users to browse and explore organizational knowledge.
+
+---
+
+### Task P8.3.1 — Knowledge Browser
+
+#### Deliverables
+
+- Knowledge explorer
+- Search
+- Categories
+
+#### Acceptance Criteria
+
+- Knowledge searchable.
+- Navigation intuitive.
+
+---
+
+### Task P8.3.2 — Knowledge Detail View
+
+#### Deliverables
+
+- Metadata display
+- Relationships
+- Version history
+
+#### Acceptance Criteria
+
+- Complete Knowledge Item displayed.
+
+---
+
+### Task P8.3.3 — Knowledge Graph
+
+#### Deliverables
+
+- Relationship visualization
+- Interactive graph
+
+#### Acceptance Criteria
+
+- Knowledge relationships navigable.
+
+---
+
+# Epic 8.4 — Migration Intelligence Review
+
+## Objective
+
+Provide a comprehensive interface for reviewing migration recommendations.
+
+---
+
+### Task P8.4.1 — Intelligence Dashboard
+
+#### Deliverables
+
+- Recommendation summary
+- Risk overview
+- Opportunity overview
+
+#### Acceptance Criteria
+
+- Migration Intelligence clearly presented.
+
+---
+
+### Task P8.4.2 — Evidence Explorer
+
+#### Deliverables
+
+- Evidence Package viewer
+- Source navigation
+- Confidence indicators
+
+#### Acceptance Criteria
+
+- Supporting evidence fully traceable.
+
+---
+
+### Task P8.4.3 — Recommendation Detail View
+
+#### Deliverables
+
+- Recommendation details
+- Justifications
+- Alternative strategies
+
+#### Acceptance Criteria
+
+- Users understand recommendation rationale.
+
+---
+
+# Epic 8.5 — AI Workspace
+
+## Objective
+
+Enable conversational interaction with Migration Intelligence.
+
+---
+
+### Task P8.5.1 — AI Assistant Panel
+
+#### Deliverables
+
+- Chat interface
+- Conversation history
+- Suggested prompts
+
+#### Acceptance Criteria
+
+- Conversations maintained.
+- Responses grounded in Migration Intelligence.
+
+---
+
+### Task P8.5.2 — Persona Switching
+
+#### Deliverables
+
+- Persona selector
+- Dynamic response adaptation
+
+#### Acceptance Criteria
+
+- Same intelligence presented appropriately for selected persona.
+
+---
+
+### Task P8.5.3 — Citation Viewer
+
+#### Deliverables
+
+- Source references
+- Evidence links
+- Confidence explanations
+
+#### Acceptance Criteria
+
+- Every AI response includes traceable references where applicable.
+
+---
+
+# Epic 8.6 — Collaboration
+
+## Objective
+
+Support collaborative migration analysis.
+
+---
+
+### Task P8.6.1 — Comments
+
+#### Deliverables
+
+- Discussion threads
+- Inline comments
+
+#### Acceptance Criteria
+
+- Team members collaborate effectively.
+
+---
+
+### Task P8.6.2 — Review Workflow
+
+#### Deliverables
+
+- Review requests
+- Approval workflow
+
+#### Acceptance Criteria
+
+- Reviews tracked successfully.
+
+---
+
+### Task P8.6.3 — Notifications
+
+#### Deliverables
+
+- Workflow notifications
+- Analysis completion alerts
+- Review reminders
+
+#### Acceptance Criteria
+
+- Users notified of important events.
+
+---
+
+# Epic 8.7 — User Experience
+
+## Objective
+
+Deliver a polished and accessible workspace.
+
+---
+
+### Task P8.7.1 — Responsive Design
+
+### Task P8.7.2 — Accessibility Compliance
+
+### Task P8.7.3 — Theme Support
+
+### Task P8.7.4 — Performance Optimization
+
+#### Acceptance Criteria
+
+- Responsive across supported devices.
+- Accessibility standards satisfied.
+- Performance targets achieved.
+
+---
+
+# Epic 8.8 — Workspace Testing
+
+## Objective
+
+Validate complete user workflows.
+
+---
+
+### Task P8.8.1 — Component Tests
+
+### Task P8.8.2 — Integration Tests
+
+### Task P8.8.3 — End-to-End User Journey Tests
+
+### Task P8.8.4 — Accessibility Tests
+
+### Task P8.8.5 — Performance Tests
+
+#### Acceptance Criteria
+
+- All workflows validated.
+- User journeys complete.
+- Accessibility verified.
+- Performance acceptable.
+
+---
+
+# Phase 8 Completion Criteria
+
+Phase 8 is complete when:
+
+- Users can create and manage migration projects.
+- Migration artifacts can be uploaded and analyzed.
+- Organizational knowledge is fully explorable.
+- Migration Intelligence is visualized clearly.
+- AI-assisted conversations are operational.
+- Collaboration features available.
+- Notifications functioning.
+- Responsive and accessible user experience delivered.
+- End-to-end user workflows validated.
+
+---
+
+# Phase 8 Deliverables
+
+Upon completion, the platform provides:
+
+- Complete Workspace Experience
+- Project Dashboard
+- Artifact Analysis Workflow
+- Knowledge Explorer
+- Migration Intelligence Dashboard
+- AI Assistant Workspace
+- Collaboration Features
+- Notification System
+- Responsive User Interface
+- Fully Tested User Workflows
+
+The Workspace Experience enables users to interact with every capability provided by the Migration Intelligence Platform through a unified, intuitive interface. The intelligence generated by the platform is now fully accessible and ready to be transformed into stakeholder-specific deliverables during Phase 9.
+# Part 3I — Phase 9: Reporting Platform
+
+## Overview
+
+The Reporting Platform is responsible for transforming Migration Intelligence into professional, stakeholder-ready deliverables.
+
+Unlike the AI & Persona Services, which adapt intelligence conversationally, the Reporting Platform produces structured reports suitable for decision-making, documentation, governance, and client communication.
+
+This phase focuses on report composition, visualization, export, scheduling, and distribution.
+
+The Reporting Platform consumes Migration Intelligence and Persona Intelligence but never generates new migration recommendations.
+
+Its responsibilities include:
+
+- Report generation
+- Report customization
+- Data visualization
+- Export services
+- Report scheduling
+- Report distribution
+- Report versioning
+- Report templates
+
+---
+
+# Epic 9.1 — Report Composition
+
+## Objective
+
+Assemble Migration Intelligence into structured reports.
+
+---
+
+### Task P9.1.1 — Report Builder
+
+#### Implements
+
+- 14_reporting.md
+
+#### Dependencies
+
+- Phase 8 complete
+
+#### Deliverables
+
+- Report composition engine
+- Section management
+- Dynamic layouts
+
+#### Acceptance Criteria
+
+- Reports assembled successfully.
+- Sections configurable.
+- Layouts reusable.
+
+#### Estimated Complexity
+
+Large
+
+#### Status
+
+Planned
+
+---
+
+### Task P9.1.2 — Report Templates
+
+#### Deliverables
+
+- Executive template
+- Architect template
+- Developer template
+- Project Manager template
+
+#### Acceptance Criteria
+
+- Templates reusable.
+- Persona-specific formatting supported.
+
+---
+
+### Task P9.1.3 — Report Sections
+
+#### Deliverables
+
+- Executive Summary
+- Migration Assessment
+- Risk Analysis
+- Technology Analysis
+- Evidence Appendix
+- Recommendations
+
+#### Acceptance Criteria
+
+- Sections generated dynamically.
+
+---
+
+# Epic 9.2 — Data Visualization
+
+## Objective
+
+Present Migration Intelligence through intuitive visualizations.
+
+---
+
+### Task P9.2.1 — Charts & Metrics
+
+#### Deliverables
+
+- Risk charts
+- Compatibility metrics
+- Progress indicators
+
+#### Acceptance Criteria
+
+- Visualizations accurately represent underlying intelligence.
+
+---
+
+### Task P9.2.2 — Architecture Diagrams
+
+#### Deliverables
+
+- Current architecture
+- Target architecture
+- Migration roadmap
+
+#### Acceptance Criteria
+
+- Diagrams generated successfully.
+
+---
+
+### Task P9.2.3 — Evidence Visualizations
+
+#### Deliverables
+
+- Confidence indicators
+- Evidence summaries
+- Traceability diagrams
+
+#### Acceptance Criteria
+
+- Evidence relationships understandable.
+
+---
+
+# Epic 9.3 — Export Services
+
+## Objective
+
+Export reports in multiple formats.
+
+---
+
+### Task P9.3.1 — PDF Export
+
+#### Deliverables
+
+- Printable reports
+- Branded layouts
+
+#### Acceptance Criteria
+
+- Reports exported as PDF.
+
+---
+
+### Task P9.3.2 — Word Export
+
+#### Deliverables
+
+- Editable documents
+
+#### Acceptance Criteria
+
+- Word documents generated correctly.
+
+---
+
+### Task P9.3.3 — HTML Export
+
+#### Deliverables
+
+- Interactive reports
+
+#### Acceptance Criteria
+
+- Reports viewable in browsers.
+
+---
+
+### Task P9.3.4 — JSON Export
+
+#### Deliverables
+
+- Structured report data
+
+#### Acceptance Criteria
+
+- Reports exportable for API integrations.
+
+---
+
+# Epic 9.4 — Report Distribution
+
+## Objective
+
+Enable sharing of generated reports.
+
+---
+
+### Task P9.4.1 — Download Services
+
+#### Deliverables
+
+- Download endpoints
+- Secure access
+
+#### Acceptance Criteria
+
+- Reports downloadable securely.
+
+---
+
+### Task P9.4.2 — Report Sharing
+
+#### Deliverables
+
+- Share links
+- Permission management
+
+#### Acceptance Criteria
+
+- Shared reports respect access controls.
+
+---
+
+### Task P9.4.3 — Scheduled Reports
+
+#### Deliverables
+
+- Report scheduling
+- Automated generation
+
+#### Acceptance Criteria
+
+- Reports generated on schedule.
+
+---
+
+# Epic 9.5 — Report Management
+
+## Objective
+
+Manage the lifecycle of generated reports.
+
+---
+
+### Task P9.5.1 — Report Repository
+
+#### Deliverables
+
+- Report storage
+- Metadata
+
+#### Acceptance Criteria
+
+- Reports stored successfully.
+
+---
+
+### Task P9.5.2 — Report Versioning
+
+#### Deliverables
+
+- Version history
+- Revision tracking
+
+#### Acceptance Criteria
+
+- Historical versions recoverable.
+
+---
+
+### Task P9.5.3 — Report Search
+
+#### Deliverables
+
+- Search
+- Filtering
+- Categorization
+
+#### Acceptance Criteria
+
+- Reports searchable.
+
+---
+
+# Epic 9.6 — Reporting Quality
+
+## Objective
+
+Ensure generated reports meet professional standards.
+
+---
+
+### Task P9.6.1 — Formatting Validation
+
+### Task P9.6.2 — Citation Validation
+
+### Task P9.6.3 — Export Validation
+
+### Task P9.6.4 — Accessibility Validation
+
+#### Acceptance Criteria
+
+- Reports professionally formatted.
+- Citations complete.
+- Export integrity verified.
+
+---
+
+# Epic 9.7 — Reporting Testing
+
+## Objective
+
+Validate reporting workflows.
+
+---
+
+### Task P9.7.1 — Template Tests
+
+### Task P9.7.2 — Export Tests
+
+### Task P9.7.3 — Visualization Tests
+
+### Task P9.7.4 — Distribution Tests
+
+### Task P9.7.5 — End-to-End Reporting Tests
+
+#### Acceptance Criteria
+
+- Reports generated correctly.
+- Exports verified.
+- Visualizations accurate.
+- Distribution operational.
+
+---
+
+# Phase 9 Completion Criteria
+
+Phase 9 is complete when:
+
+- Reports generated successfully.
+- Persona templates operational.
+- Visualizations implemented.
+- Multiple export formats supported.
+- Distribution services available.
+- Report versioning implemented.
+- Repository operational.
+- Professional formatting verified.
+- All reporting tests passing.
+
+---
+
+# Phase 9 Deliverables
+
+Upon completion, the platform provides:
+
+- Report Composition Engine
+- Persona-Based Report Templates
+- Data Visualization Services
+- Multi-Format Export
+- Report Repository
+- Report Distribution
+- Scheduled Reporting
+- Report Versioning
+- Fully Tested Reporting Platform
+
+The Reporting Platform transforms Migration Intelligence into professional deliverables suitable for architects, engineering teams, project managers, executives, and clients.
+# Part 3J — Phase 10: Platform Hardening & Production Readiness
+
+## Overview
+
+The Platform Hardening & Production Readiness phase prepares the Migration Intelligence Platform for reliable, secure, and maintainable production deployment.
+
+Unlike previous phases, which introduce new capabilities, this phase focuses on validating, optimizing, securing, documenting, and operationalizing the platform.
+
+The objective is to ensure the platform satisfies functional, operational, security, scalability, and maintainability requirements before release.
+
+This phase includes:
+
+- Security hardening
+- Performance optimization
+- Scalability validation
+- Reliability engineering
+- Observability
+- Infrastructure automation
+- Deployment readiness
+- Documentation
+- Operational readiness
+- Final acceptance testing
+
+No new business functionality should be introduced during this phase.
+
+---
+
+# Epic 10.1 — Security Hardening
+
+## Objective
+
+Ensure the platform satisfies enterprise security requirements.
+
+---
+
+### Task P10.1.1 — Security Review
+
+#### Deliverables
+
+- Security assessment
+- Dependency audit
+- Threat review
+
+#### Acceptance Criteria
+
+- Critical vulnerabilities resolved.
+- Security review completed.
+
+---
+
+### Task P10.1.2 — Secrets Management
+
+#### Deliverables
+
+- Secret storage
+- Environment validation
+- Key rotation support
+
+#### Acceptance Criteria
+
+- Secrets never committed.
+- Secure secret management implemented.
+
+---
+
+### Task P10.1.3 — Authorization Validation
+
+#### Deliverables
+
+- Permission testing
+- Role validation
+- API authorization review
+
+#### Acceptance Criteria
+
+- Access control enforced consistently.
+
+---
+
+# Epic 10.2 — Performance Optimization
+
+## Objective
+
+Optimize platform responsiveness and efficiency.
+
+---
+
+### Task P10.2.1 — API Performance
+
+#### Deliverables
+
+- Endpoint optimization
+- Query optimization
+- Caching strategy
+
+#### Acceptance Criteria
+
+- Performance targets achieved.
+
+---
+
+### Task P10.2.2 — Retrieval Optimization
+
+#### Deliverables
+
+- Vector search optimization
+- Index tuning
+
+#### Acceptance Criteria
+
+- Retrieval latency minimized.
+
+---
+
+### Task P10.2.3 — Frontend Performance
+
+#### Deliverables
+
+- Bundle optimization
+- Lazy loading
+- Asset optimization
+
+#### Acceptance Criteria
+
+- Workspace loads within target thresholds.
+
+---
+
+# Epic 10.3 — Reliability Engineering
+
+## Objective
+
+Improve platform resilience.
+
+---
+
+### Task P10.3.1 — Failure Recovery
+
+#### Deliverables
+
+- Retry strategies
+- Graceful degradation
+
+#### Acceptance Criteria
+
+- Platform recovers from transient failures.
+
+---
+
+### Task P10.3.2 — Backup & Restore
+
+#### Deliverables
+
+- Backup procedures
+- Restore validation
+
+#### Acceptance Criteria
+
+- Recovery procedures tested successfully.
+
+---
+
+### Task P10.3.3 — Disaster Recovery
+
+#### Deliverables
+
+- Recovery documentation
+- Recovery testing
+
+#### Acceptance Criteria
+
+- Disaster recovery objectives satisfied.
+
+---
+
+# Epic 10.4 — Observability
+
+## Objective
+
+Provide complete operational visibility.
+
+---
+
+### Task P10.4.1 — Logging
+
+#### Deliverables
+
+- Structured logging
+- Correlation IDs
+- Log aggregation
+
+#### Acceptance Criteria
+
+- All critical workflows logged.
+
+---
+
+### Task P10.4.2 — Metrics
+
+#### Deliverables
+
+- System metrics
+- Business metrics
+- AI metrics
+
+#### Acceptance Criteria
+
+- Metrics exported successfully.
+
+---
+
+### Task P10.4.3 — Distributed Tracing
+
+#### Deliverables
+
+- Request tracing
+- Workflow tracing
+
+#### Acceptance Criteria
+
+- End-to-end execution traceable.
+
+---
+
+# Epic 10.5 — Deployment Platform
+
+## Objective
+
+Automate production deployment.
+
+---
+
+### Task P10.5.1 — Containerization
+
+#### Deliverables
+
+- Production Docker images
+- Runtime configuration
+
+#### Acceptance Criteria
+
+- Containers reproducible.
+
+---
+
+### Task P10.5.2 — Infrastructure as Code
+
+#### Deliverables
+
+- Infrastructure templates
+- Environment provisioning
+
+#### Acceptance Criteria
+
+- Infrastructure reproducible.
+
+---
+
+### Task P10.5.3 — CI/CD Pipeline
+
+#### Deliverables
+
+- Automated builds
+- Automated testing
+- Automated deployment
+
+#### Acceptance Criteria
+
+- Production deployment automated.
+
+---
+
+# Epic 10.6 — Documentation
+
+## Objective
+
+Complete platform documentation.
+
+---
+
+### Task P10.6.1 — Technical Documentation
+
+#### Deliverables
+
+- Architecture documentation
+- API documentation
+- Developer guide
+
+#### Acceptance Criteria
+
+- Technical documentation complete.
+
+---
+
+### Task P10.6.2 — User Documentation
+
+#### Deliverables
+
+- User guide
+- Administrator guide
+- Troubleshooting guide
+
+#### Acceptance Criteria
+
+- Documentation suitable for end users.
+
+---
+
+### Task P10.6.3 — Operational Runbooks
+
+#### Deliverables
+
+- Deployment runbook
+- Monitoring runbook
+- Incident response procedures
+
+#### Acceptance Criteria
+
+- Operational procedures documented.
+
+---
+
+# Epic 10.7 — Final Validation
+
+## Objective
+
+Validate production readiness.
+
+---
+
+### Task P10.7.1 — End-to-End Validation
+
+### Task P10.7.2 — User Acceptance Testing
+
+### Task P10.7.3 — Load Testing
+
+### Task P10.7.4 — Security Testing
+
+### Task P10.7.5 — Production Readiness Review
+
+#### Acceptance Criteria
+
+- Functional requirements satisfied.
+- Performance targets achieved.
+- Security validated.
+- Production readiness approved.
+
+---
+
+# Phase 10 Completion Criteria
+
+Phase 10 is complete when:
+
+- Security hardening complete.
+- Performance optimized.
+- Reliability validated.
+- Observability operational.
+- CI/CD pipelines automated.
+- Infrastructure reproducible.
+- Documentation complete.
+- User acceptance testing approved.
+- Production readiness review passed.
+- Platform approved for release.
+
+---
+
+# Phase 10 Deliverables
+
+Upon completion, the platform provides:
+
+- Enterprise-Ready Migration Intelligence Platform
+- Production Deployment Infrastructure
+- Security-Hardened Platform
+- Performance-Optimized Services
+- Complete Monitoring & Observability
+- Disaster Recovery Procedures
+- CI/CD Automation
+- Infrastructure as Code
+- Complete Documentation
+- Production Release Candidate
+
+The Migration Intelligence Platform is fully prepared for deployment, operation, maintenance, and future evolution.
+# Part 5 — Implementation Standards
+
+## Coding Standards
+
+- Follow repository coding conventions.
+- Favor readability over cleverness.
+- Keep functions focused on a single responsibility.
+- Avoid duplicate logic.
+- Prefer composition over inheritance.
+- Business logic must remain deterministic where possible.
+
+---
+
+## Architecture Standards
+
+- Controllers never contain business logic.
+- Services remain independent.
+- Domain models contain no infrastructure code.
+- Repository layer only handles persistence.
+- AI services never perform deterministic business logic.
+
+---
+
+## Error Handling
+
+- Standard error model
+- Structured exceptions
+- User-friendly messages
+- Full server-side logging
+
+---
+
+## Logging
+
+Every service must provide:
+
+- Structured logs
+- Correlation IDs
+- Execution timing
+- Error context
+
+---
+
+## Performance
+
+All new features must consider:
+
+- Query optimization
+- Async execution
+- Memory usage
+- API latency
+
+---
+
+## Security
+
+Every implementation must satisfy:
+
+- Authentication
+- Authorization
+- Input validation
+- Output sanitization
+- Secret management
+
+---
+
+## Documentation
+
+Every feature requires:
+
+- API documentation
+- Code comments where appropriate
+- Specification traceability
