@@ -18,7 +18,7 @@ typing_extensions==4.16.0
 uvicorn==0.51.0
 python-multipart>=0.0.9
 sentence-transformers>=3.0.0
-numpy>=1.26.0
+numpy>=2.5.1
 google-genai>=2.16.0
 
 # Testing
