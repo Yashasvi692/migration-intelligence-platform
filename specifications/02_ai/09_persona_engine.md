@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                                   |
+| ------------- | --------------------------------------- |
 | Document Name | Persona Adaptation Engine Specification |
-| Document ID | 09_persona_engine |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 09_persona_engine                       |
+| Version       | 1.0                                     |
+| Status        | Final                                   |
+| Owner         | Platform Architecture Team              |
+| Last Updated  | July 2026                               |
 
 ---
 
@@ -172,6 +172,7 @@ The engine explicitly does **not**:
 - Perform migration reasoning
 
 Those responsibilities belong to upstream platform components.
+
 # Persona Model
 
 The Persona Adaptation Engine represents every consumer through a structured Persona Model.
@@ -450,16 +451,17 @@ These categories represent common organizational roles but do not limit future P
 
 Every Persona shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Audience-Aware | Adaptation reflects the intended stakeholder. |
-| Intelligence-Preserving | Underlying reasoning remains unchanged. |
-| Explainable | Adapted outputs remain traceable to Migration Intelligence. |
-| Configurable | Persona attributes may evolve independently. |
-| Extensible | New personas may be introduced without changing the adaptation pipeline. |
-| Technology Independent | Persona definitions are independent of rendering technologies. |
+| Characteristic          | Description                                                              |
+| ----------------------- | ------------------------------------------------------------------------ |
+| Audience-Aware          | Adaptation reflects the intended stakeholder.                            |
+| Intelligence-Preserving | Underlying reasoning remains unchanged.                                  |
+| Explainable             | Adapted outputs remain traceable to Migration Intelligence.              |
+| Configurable            | Persona attributes may evolve independently.                             |
+| Extensible              | New personas may be introduced without changing the adaptation pipeline. |
+| Technology Independent  | Persona definitions are independent of rendering technologies.           |
 
 The Persona Model serves as the canonical representation of stakeholder-specific communication throughout the Migration Intelligence Platform.
+
 # Adaptation Pipeline
 
 The Persona Adaptation Engine follows a standardized Adaptation Pipeline that transforms canonical Migration Intelligence into Persona Intelligence.
@@ -731,16 +733,17 @@ The assembled Persona Intelligence shall preserve complete consistency with the 
 
 The Adaptation Pipeline shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Persona-Aware | Adaptation reflects Persona characteristics. |
-| Intelligence-Preserving | Underlying reasoning remains unchanged. |
-| Explainable | Adapted outputs remain traceable. |
-| Consistent | Equivalent intelligence produces equivalent adaptations for the same Persona. |
-| Configurable | Adaptation behavior is driven by the Persona Model. |
-| Technology Independent | Adaptation is independent of rendering technologies and implementation mechanisms. |
+| Characteristic          | Description                                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------- |
+| Persona-Aware           | Adaptation reflects Persona characteristics.                                       |
+| Intelligence-Preserving | Underlying reasoning remains unchanged.                                            |
+| Explainable             | Adapted outputs remain traceable.                                                  |
+| Consistent              | Equivalent intelligence produces equivalent adaptations for the same Persona.      |
+| Configurable            | Adaptation behavior is driven by the Persona Model.                                |
+| Technology Independent  | Adaptation is independent of rendering technologies and implementation mechanisms. |
 
 These characteristics ensure that the Persona Adaptation Engine delivers audience-specific communication while preserving the integrity, explainability, and consistency of Migration Intelligence.
+
 # Output Contract
 
 The Persona Adaptation Engine publishes a single canonical output:
@@ -856,15 +859,15 @@ Failures affecting individual adaptation stages shall not invalidate successfull
 
 Logical adaptation errors include:
 
-| Category | Description |
-|----------|-------------|
-| Persona Error | Persona definition is incomplete or invalid. |
-| Adaptation Policy Error | Required adaptation policies cannot be applied. |
-| Prioritization Error | Information cannot be prioritized consistently. |
-| Communication Error | Adaptation cannot preserve semantic equivalence. |
-| Validation Error | Adapted output conflicts with Migration Intelligence. |
-| Assembly Error | Persona Intelligence cannot be assembled correctly. |
-| Publication Error | Persona Intelligence cannot be published safely. |
+| Category                | Description                                           |
+| ----------------------- | ----------------------------------------------------- |
+| Persona Error           | Persona definition is incomplete or invalid.          |
+| Adaptation Policy Error | Required adaptation policies cannot be applied.       |
+| Prioritization Error    | Information cannot be prioritized consistently.       |
+| Communication Error     | Adaptation cannot preserve semantic equivalence.      |
+| Validation Error        | Adapted output conflicts with Migration Intelligence. |
+| Assembly Error          | Persona Intelligence cannot be assembled correctly.   |
+| Publication Error       | Persona Intelligence cannot be published safely.      |
 
 Errors shall be classified consistently across all adaptation activities.
 

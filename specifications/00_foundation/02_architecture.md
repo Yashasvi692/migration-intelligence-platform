@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                             |
+| ------------- | --------------------------------- |
 | Document Name | System Architecture Specification |
-| Document ID | 02_architecture |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 02_architecture                   |
+| Version       | 1.0                               |
+| Status        | Final                             |
+| Owner         | Architecture Team                 |
+| Last Updated  | July 2026                         |
 
 ---
 
@@ -189,6 +189,7 @@ Migration intelligence shall emerge through multiple processing stages.
 Each stage enriches the available knowledge before passing control to the next stage.
 
 No subsystem should attempt to solve the entire migration problem independently.
+
 # High-Level System Architecture
 
 The Migration Intelligence Platform is organized as a layered, modular architecture composed of cooperating logical subsystems.
@@ -563,18 +564,18 @@ Produces migration intelligence represented as structured domain objects rather 
 
 The components collaborate according to the following dependency rules.
 
-| Component | May Depend On |
-|------------|---------------|
-| Presentation Layer | Application Layer |
-| Application Layer | All Platform Components |
-| Context Processing | Persistence, Integration |
-| Knowledge Platform | Persistence |
-| Retrieval Platform | Integration, Persistence |
+| Component              | May Depend On                 |
+| ---------------------- | ----------------------------- |
+| Presentation Layer     | Application Layer             |
+| Application Layer      | All Platform Components       |
+| Context Processing     | Persistence, Integration      |
+| Knowledge Platform     | Persistence                   |
+| Retrieval Platform     | Integration, Persistence      |
 | Migration Intelligence | Context, Knowledge, Retrieval |
-| Reporting | Migration Intelligence |
-| Persona Adaptation | Migration Intelligence |
-| Persistence | None |
-| Integration | External Systems Only |
+| Reporting              | Migration Intelligence        |
+| Persona Adaptation     | Migration Intelligence        |
+| Persistence            | None                          |
+| Integration            | External Systems Only         |
 
 No component shall bypass these relationships by directly accessing another component's internal implementation.
 
@@ -596,6 +597,7 @@ Subsystems shall expose only published interfaces.
 Internal implementation details shall remain private.
 
 This architectural discipline minimizes coupling while enabling independent subsystem evolution.
+
 # End-to-End Processing Pipeline
 
 The Migration Intelligence Platform processes every migration request through a deterministic sequence of processing stages.
@@ -1212,6 +1214,7 @@ No stage should reduce explainability.
 Failures occurring within one processing stage shall not invalidate successfully completed earlier stages.
 
 Processing may resume from the most recent consistent stage where practical.
+
 # Data Flow Architecture
 
 The Migration Intelligence Platform transforms information through a series of progressively enriched domain models.
@@ -1625,17 +1628,17 @@ Persistent state survives platform restarts and future migration projects.
 
 Each category of information has a single architectural owner.
 
-| Information | Responsible Component |
-|------------|----------------------|
-| Projects | Workspace Management |
-| Uploaded Documents | Persistence Layer |
-| Context Models | Context Processing |
-| Knowledge Repository | Knowledge Platform |
-| Retrieval Metadata | Retrieval Platform |
+| Information            | Responsible Component        |
+| ---------------------- | ---------------------------- |
+| Projects               | Workspace Management         |
+| Uploaded Documents     | Persistence Layer            |
+| Context Models         | Context Processing           |
+| Knowledge Repository   | Knowledge Platform           |
+| Retrieval Metadata     | Retrieval Platform           |
 | Migration Intelligence | Migration Intelligence Layer |
-| Persona Models | Persona Layer |
-| Reports | Reporting Layer |
-| Audit History | Persistence Layer |
+| Persona Models         | Persona Layer                |
+| Reports                | Reporting Layer              |
+| Audit History          | Persistence Layer            |
 
 No information should have multiple authoritative owners.
 
@@ -1682,6 +1685,7 @@ Invalid inputs shall never propagate through the architecture.
 Subsystems shall never directly manipulate another subsystem's internal data structures.
 
 Interactions occur exclusively through published interfaces.
+
 # Scalability Strategy
 
 The Migration Intelligence Platform shall be designed to support increasing organizational usage without requiring fundamental architectural redesign.

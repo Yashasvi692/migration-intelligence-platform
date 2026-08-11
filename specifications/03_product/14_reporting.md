@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                                |
+| ------------- | ------------------------------------ |
 | Document Name | Intelligence Reporting Specification |
-| Document ID | 14_reporting |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 14_reporting                         |
+| Version       | 1.0                                  |
+| Status        | Final                                |
+| Owner         | Platform Architecture Team           |
+| Last Updated  | July 2026                            |
 
 ---
 
@@ -158,6 +158,7 @@ The Intelligence Reporting capability explicitly does **not**:
 - Replace stakeholder decision-making
 
 These responsibilities remain assigned to their respective architectural components.
+
 # Reporting Model
 
 The Intelligence Reporting capability is organized around a canonical Report Model.
@@ -428,16 +429,17 @@ These responsibilities remain assigned to their respective architectural compone
 
 The Report Model exhibits the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Intelligence-Driven | Reports communicate existing platform intelligence. |
-| Evidence-Based | Conclusions remain supported by traceable evidence. |
-| Persona-Aware | Reports adapt presentation through Persona Intelligence. |
-| Consistent | Equivalent information is organized consistently. |
-| Explainable | Every conclusion remains traceable to supporting artifacts. |
+| Characteristic         | Description                                                   |
+| ---------------------- | ------------------------------------------------------------- |
+| Intelligence-Driven    | Reports communicate existing platform intelligence.           |
+| Evidence-Based         | Conclusions remain supported by traceable evidence.           |
+| Persona-Aware          | Reports adapt presentation through Persona Intelligence.      |
+| Consistent             | Equivalent information is organized consistently.             |
+| Explainable            | Every conclusion remains traceable to supporting artifacts.   |
 | Technology Independent | Report definitions remain independent of publication formats. |
 
 The Report Model provides the logical structure through which the Migration Intelligence Platform communicates analytical outcomes while preserving evidence integrity, semantic consistency, and stakeholder trust.
+
 # Report Lifecycle
 
 The Intelligence Reporting capability manages reports through a standardized Report Lifecycle.
@@ -678,16 +680,17 @@ Historical reports shall remain available for governance and auditing.
 
 The Report Lifecycle exhibits the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Structured | Reports progress through a defined lifecycle. |
-| Traceable | Every report remains linked to its source artifacts. |
-| Governed | Publication follows organizational policies. |
-| Versioned | Historical report evolution is preserved. |
-| Immutable | Published reports remain unchanged. |
+| Characteristic         | Description                                                             |
+| ---------------------- | ----------------------------------------------------------------------- |
+| Structured             | Reports progress through a defined lifecycle.                           |
+| Traceable              | Every report remains linked to its source artifacts.                    |
+| Governed               | Publication follows organizational policies.                            |
+| Versioned              | Historical report evolution is preserved.                               |
+| Immutable              | Published reports remain unchanged.                                     |
 | Technology Independent | Lifecycle remains independent of rendering or publication technologies. |
 
 The Report Lifecycle provides a consistent operational framework for assembling, validating, publishing, and maintaining reports while preserving the evidence-first principles of the Migration Intelligence Platform.
+
 # Output Contract
 
 The Intelligence Reporting capability publishes a single canonical reporting output:
@@ -806,14 +809,14 @@ Failures affecting individual report sections shall not invalidate successfully 
 
 Reporting errors include:
 
-| Category | Description |
-|----------|-------------|
-| Request Error | Report request is invalid or incomplete. |
-| Assembly Error | Report cannot be assembled correctly. |
-| Validation Error | Report fails quality validation. |
-| Publication Error | Report cannot be published safely. |
+| Category           | Description                                       |
+| ------------------ | ------------------------------------------------- |
+| Request Error      | Report request is invalid or incomplete.          |
+| Assembly Error     | Report cannot be assembled correctly.             |
+| Validation Error   | Report fails quality validation.                  |
+| Publication Error  | Report cannot be published safely.                |
 | Traceability Error | Required supporting artifacts cannot be resolved. |
-| Versioning Error | Report version cannot be established correctly. |
+| Versioning Error   | Report version cannot be established correctly.   |
 
 Errors shall be classified consistently across all report types.
 

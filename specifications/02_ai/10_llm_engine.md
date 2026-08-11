@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                                 |
+| ------------- | ------------------------------------- |
 | Document Name | AI Orchestration Engine Specification |
-| Document ID | 10_llm_engine |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 10_llm_engine                         |
+| Version       | 1.0                                   |
+| Status        | Final                                 |
+| Owner         | Platform Architecture Team            |
+| Last Updated  | July 2026                             |
 
 ---
 
@@ -170,6 +170,7 @@ The engine explicitly does **not**:
 - Define stakeholder communication
 
 Those responsibilities belong to other platform subsystems.
+
 # AI Capability Model
 
 The AI Orchestration Engine exposes artificial intelligence through a structured AI Capability Model.
@@ -443,16 +444,17 @@ Capability composition enables sophisticated AI workflows without increasing cou
 
 Every AI Capability shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Provider Independent | Capability definitions remain stable regardless of AI implementation. |
-| Context-Aware | AI operates only on validated platform artifacts. |
-| Structured | Responses integrate with platform domain models. |
-| Explainable | AI interactions preserve traceability and context references. |
-| Reusable | Capabilities may be shared across multiple platform components. |
-| Extensible | New capabilities may be introduced without modifying existing platform contracts. |
+| Characteristic       | Description                                                                       |
+| -------------------- | --------------------------------------------------------------------------------- |
+| Provider Independent | Capability definitions remain stable regardless of AI implementation.             |
+| Context-Aware        | AI operates only on validated platform artifacts.                                 |
+| Structured           | Responses integrate with platform domain models.                                  |
+| Explainable          | AI interactions preserve traceability and context references.                     |
+| Reusable             | Capabilities may be shared across multiple platform components.                   |
+| Extensible           | New capabilities may be introduced without modifying existing platform contracts. |
 
 The AI Capability Model serves as the authoritative abstraction for all AI-assisted processing within the Migration Intelligence Platform.
+
 # Orchestration Pipeline
 
 The AI Orchestration Engine follows a standardized Orchestration Pipeline that coordinates AI-assisted processing while preserving the architectural principles of the Migration Intelligence Platform.
@@ -792,16 +794,17 @@ Conversational responses shall be transformed into structured representations be
 
 The AI Orchestration Pipeline shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Capability-Driven | AI execution is based on requested capabilities rather than providers. |
-| Context-Aware | AI operates exclusively on validated platform artifacts. |
-| Structured | Responses integrate with platform domain models. |
-| Validated | AI-assisted outputs undergo quality verification before publication. |
-| Explainable | Every AI interaction preserves context and traceability. |
+| Characteristic       | Description                                                                 |
+| -------------------- | --------------------------------------------------------------------------- |
+| Capability-Driven    | AI execution is based on requested capabilities rather than providers.      |
+| Context-Aware        | AI operates exclusively on validated platform artifacts.                    |
+| Structured           | Responses integrate with platform domain models.                            |
+| Validated            | AI-assisted outputs undergo quality verification before publication.        |
+| Explainable          | Every AI interaction preserves context and traceability.                    |
 | Provider Independent | Platform components remain isolated from provider-specific implementations. |
 
 These characteristics ensure that the AI Orchestration Engine coordinates AI-assisted processing in a predictable, explainable, and extensible manner while preserving the architectural integrity of the Migration Intelligence Platform.
+
 # Output Contract
 
 The AI Orchestration Engine publishes a single canonical output:
@@ -922,15 +925,15 @@ Failures affecting individual execution stages shall not invalidate previously c
 
 Logical orchestration errors include:
 
-| Category | Description |
-|----------|-------------|
-| Request Error | Capability Request is incomplete or invalid. |
-| Context Error | Required Capability Context cannot be assembled. |
-| Strategy Error | No suitable orchestration strategy can be determined. |
-| Execution Error | AI capability execution fails or is interrupted. |
-| Validation Error | Response does not satisfy quality expectations. |
-| Assembly Error | Capability Response cannot be assembled correctly. |
-| Publication Error | Capability Response cannot be published safely. |
+| Category          | Description                                           |
+| ----------------- | ----------------------------------------------------- |
+| Request Error     | Capability Request is incomplete or invalid.          |
+| Context Error     | Required Capability Context cannot be assembled.      |
+| Strategy Error    | No suitable orchestration strategy can be determined. |
+| Execution Error   | AI capability execution fails or is interrupted.      |
+| Validation Error  | Response does not satisfy quality expectations.       |
+| Assembly Error    | Capability Response cannot be assembled correctly.    |
+| Publication Error | Capability Response cannot be published safely.       |
 
 Errors shall be classified consistently across all orchestration activities.
 

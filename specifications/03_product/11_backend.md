@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                          |
+| ------------- | ------------------------------ |
 | Document Name | Backend Platform Specification |
-| Document ID | 11_backend |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 11_backend                     |
+| Version       | 1.0                            |
+| Status        | Final                          |
+| Owner         | Platform Architecture Team     |
+| Last Updated  | July 2026                      |
 
 ---
 
@@ -163,6 +163,7 @@ The Backend Platform explicitly does **not**:
 - Implement connector acquisition logic
 
 These responsibilities belong to their respective platform subsystems.
+
 # Backend Service Model
 
 The Backend Platform is organized as a collection of logical backend services.
@@ -500,16 +501,17 @@ This separation promotes maintainability, scalability, and independent evolution
 
 The Backend Service Model exhibits the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Service-Oriented | Responsibilities are organized into logical services. |
-| Workflow-Centric | Services collaborate to execute business workflows. |
-| Contract-Driven | Communication occurs through stable service contracts. |
-| Traceable | Operations preserve platform traceability. |
-| Scalable | Services may evolve independently of deployment topology. |
+| Characteristic         | Description                                                          |
+| ---------------------- | -------------------------------------------------------------------- |
+| Service-Oriented       | Responsibilities are organized into logical services.                |
+| Workflow-Centric       | Services collaborate to execute business workflows.                  |
+| Contract-Driven        | Communication occurs through stable service contracts.               |
+| Traceable              | Operations preserve platform traceability.                           |
+| Scalable               | Services may evolve independently of deployment topology.            |
 | Technology Independent | Service definitions remain independent of implementation frameworks. |
 
 The Backend Service Model provides the operational structure through which platform capabilities are exposed while preserving the separation of concerns established throughout the Migration Intelligence Platform.
+
 # Workflow Coordination
 
 The Backend Platform coordinates platform functionality through standardized operational workflows.
@@ -834,16 +836,17 @@ External integrations interact exclusively through backend contracts.
 
 The Backend Platform exhibits the following operational characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Workflow-Oriented | Platform functionality is exposed through business workflows. |
-| Coordinated | Services collaborate without overlapping responsibilities. |
-| Observable | Workflow execution is visible and traceable. |
-| Secure | Authorization and policy enforcement are consistently applied. |
-| Reliable | Operational state is preserved throughout workflow execution. |
+| Characteristic         | Description                                                           |
+| ---------------------- | --------------------------------------------------------------------- |
+| Workflow-Oriented      | Platform functionality is exposed through business workflows.         |
+| Coordinated            | Services collaborate without overlapping responsibilities.            |
+| Observable             | Workflow execution is visible and traceable.                          |
+| Secure                 | Authorization and policy enforcement are consistently applied.        |
+| Reliable               | Operational state is preserved throughout workflow execution.         |
 | Technology Independent | Workflow definitions remain independent of implementation frameworks. |
 
 These characteristics ensure that the Backend Platform provides reliable operational coordination while preserving the architectural separation between business workflows, platform services, and specialized engines.
+
 # Output Contract
 
 The Backend Platform publishes a single canonical operational output:
@@ -959,14 +962,14 @@ Failures affecting individual services shall not invalidate completed workflow s
 
 Operational workflow errors include:
 
-| Category | Description |
-|----------|-------------|
-| Request Error | Workflow request is invalid or incomplete. |
-| Authorization Error | Requester lacks required permissions. |
-| Coordination Error | Backend services cannot coordinate successfully. |
-| Service Error | Participating service fails during execution. |
-| Validation Error | Workflow output fails operational validation. |
-| Publication Error | Workflow Result cannot be published safely. |
+| Category            | Description                                      |
+| ------------------- | ------------------------------------------------ |
+| Request Error       | Workflow request is invalid or incomplete.       |
+| Authorization Error | Requester lacks required permissions.            |
+| Coordination Error  | Backend services cannot coordinate successfully. |
+| Service Error       | Participating service fails during execution.    |
+| Validation Error    | Workflow output fails operational validation.    |
+| Publication Error   | Workflow Result cannot be published safely.      |
 
 Errors shall be classified consistently across all backend workflows.
 

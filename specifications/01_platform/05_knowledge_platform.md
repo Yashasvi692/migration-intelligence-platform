@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                                           |
+| ------------- | ----------------------------------------------- |
 | Document Name | Organizational Knowledge Platform Specification |
-| Document ID | 05_knowledge_platform |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 05_knowledge_platform                           |
+| Version       | 1.0                                             |
+| Status        | Final                                           |
+| Owner         | Platform Architecture Team                      |
+| Last Updated  | July 2026                                       |
 
 ---
 
@@ -194,6 +194,7 @@ The platform explicitly does **not**:
 - Produce stakeholder-specific reports
 
 Those responsibilities belong to other platform subsystems.
+
 # Knowledge Model
 
 The Organizational Knowledge Platform represents reusable organizational intelligence through a structured Knowledge Model.
@@ -223,7 +224,7 @@ Knowledge Model
 └── Knowledge Metadata
 ```
 
-Together, these components describe not only *what* the organization knows, but also *why* that knowledge should be trusted.
+Together, these components describe not only _what_ the organization knows, but also _why_ that knowledge should be trusted.
 
 ---
 
@@ -563,16 +564,17 @@ Metadata supports governance, discovery, and lifecycle management without alteri
 
 The Knowledge Model shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Modular | Knowledge is stored as independent reusable items. |
-| Versioned | Every change creates a new version. |
-| Evidence-Backed | All published knowledge is supported by evidence. |
-| Explainable | Every item includes provenance and validation history. |
-| Extensible | New categories and taxonomy dimensions can be added without redesign. |
-| Reusable | Knowledge is designed for use across multiple migration projects. |
+| Characteristic  | Description                                                           |
+| --------------- | --------------------------------------------------------------------- |
+| Modular         | Knowledge is stored as independent reusable items.                    |
+| Versioned       | Every change creates a new version.                                   |
+| Evidence-Backed | All published knowledge is supported by evidence.                     |
+| Explainable     | Every item includes provenance and validation history.                |
+| Extensible      | New categories and taxonomy dimensions can be added without redesign. |
+| Reusable        | Knowledge is designed for use across multiple migration projects.     |
 
 The Knowledge Model provides the organizational foundation upon which retrieval, reasoning, and migration intelligence are built.
+
 # Evidence Model
 
 The Organizational Knowledge Platform shall ensure that every published Knowledge Item is supported by verifiable evidence.
@@ -675,14 +677,14 @@ Validation shall not alter the underlying evidence.
 
 Knowledge validation may produce one of the following logical outcomes:
 
-| Status | Meaning |
-|---------|---------|
-| Draft | Candidate knowledge awaiting evaluation. |
-| Under Review | Validation is in progress. |
-| Validated | Approved for organizational use. |
-| Needs Revision | Additional refinement is required. |
-| Rejected | Insufficient quality for publication. |
-| Deprecated | Previously valid knowledge is no longer recommended. |
+| Status         | Meaning                                              |
+| -------------- | ---------------------------------------------------- |
+| Draft          | Candidate knowledge awaiting evaluation.             |
+| Under Review   | Validation is in progress.                           |
+| Validated      | Approved for organizational use.                     |
+| Needs Revision | Additional refinement is required.                   |
+| Rejected       | Insufficient quality for publication.                |
+| Deprecated     | Previously valid knowledge is no longer recommended. |
 
 Validation status reflects governance rather than technical certainty.
 
@@ -733,12 +735,12 @@ The precise confidence algorithm is implementation-defined.
 
 Logical confidence categories include:
 
-| Level | Meaning |
-|--------|---------|
-| Verified | Supported by extensive validated evidence. |
-| High | Strong organizational confidence. |
-| Medium | Reasonably reliable but evolving. |
-| Low | Limited supporting evidence. |
+| Level        | Meaning                                             |
+| ------------ | --------------------------------------------------- |
+| Verified     | Supported by extensive validated evidence.          |
+| High         | Strong organizational confidence.                   |
+| Medium       | Reasonably reliable but evolving.                   |
+| Low          | Limited supporting evidence.                        |
 | Experimental | Emerging knowledge requiring additional validation. |
 
 Confidence measures trustworthiness rather than importance.
@@ -889,6 +891,7 @@ The Organizational Knowledge Platform shall ensure that published knowledge is:
 - Historically preserved
 
 These characteristics collectively define trusted organizational knowledge and distinguish it from raw observations or transient project data.
+
 # Knowledge Enrichment
 
 The Organizational Knowledge Platform shall continuously improve organizational knowledge as new information becomes available.
@@ -1115,14 +1118,14 @@ Knowledge integrity takes precedence over processing convenience.
 
 Logical error categories include:
 
-| Category | Description |
-|----------|-------------|
-| Validation Error | Knowledge fails validation requirements. |
-| Versioning Error | Version relationships cannot be established. |
-| Relationship Error | Knowledge relationships are inconsistent. |
-| Provenance Error | Required provenance information is incomplete. |
-| Publication Error | Knowledge cannot be published safely. |
-| Consistency Error | Organizational knowledge violates integrity rules. |
+| Category           | Description                                        |
+| ------------------ | -------------------------------------------------- |
+| Validation Error   | Knowledge fails validation requirements.           |
+| Versioning Error   | Version relationships cannot be established.       |
+| Relationship Error | Knowledge relationships are inconsistent.          |
+| Provenance Error   | Required provenance information is incomplete.     |
+| Publication Error  | Knowledge cannot be published safely.              |
+| Consistency Error  | Organizational knowledge violates integrity rules. |
 
 Errors shall preserve existing published knowledge whenever possible.
 

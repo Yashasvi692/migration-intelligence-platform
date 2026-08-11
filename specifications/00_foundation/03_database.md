@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                         |
+| ------------- | ----------------------------- |
 | Document Name | Database Design Specification |
-| Document ID | 03_database |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 03_database                   |
+| Version       | 1.0                           |
+| Status        | Final                         |
+| Owner         | Platform Architecture Team    |
+| Last Updated  | July 2026                     |
 
 ---
 
@@ -193,6 +193,7 @@ Every persistent knowledge item shall remain traceable back to:
 - Migration projects
 
 No organizational knowledge shall exist without provenance.
+
 # Domain Model
 
 The domain model defines the core business concepts managed by the Migration Intelligence Platform.
@@ -209,12 +210,12 @@ Collectively, they form the organization's persistent migration knowledge.
 
 The platform organizes domain objects into four categories.
 
-| Category | Description |
-|-----------|-------------|
-| Aggregate Root | Independent business entity with its own lifecycle and identity. |
-| Reference Entity | Shared entity referenced by multiple aggregates. |
-| Value Object | Immutable information that exists only within another entity. |
-| Derived Object | Generated from other domain objects and may be regenerated. |
+| Category         | Description                                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| Aggregate Root   | Independent business entity with its own lifecycle and identity. |
+| Reference Entity | Shared entity referenced by multiple aggregates.                 |
+| Value Object     | Immutable information that exists only within another entity.    |
+| Derived Object   | Generated from other domain objects and may be regenerated.      |
 
 Only Aggregate Roots own persistence lifecycles.
 
@@ -660,22 +661,22 @@ Processing Context exists only while a migration request is being analyzed.
 
 The following table summarizes ownership responsibilities.
 
-| Domain Object | Classification | Owner |
-|---------------|----------------|-------|
-| Migration Project | Aggregate Root | Workspace |
-| Workspace | Aggregate Root | Organization |
-| Knowledge Item | Aggregate Root | Knowledge Platform |
-| Evidence Record | Aggregate Root | Knowledge Platform |
-| Generated Report | Aggregate Root | Reporting Platform |
-| Technology | Reference Entity | Knowledge Platform |
-| Technology Version | Reference Entity | Technology |
-| Compatibility Rule | Reference Entity | Knowledge Platform |
-| Migration Rule | Reference Entity | Knowledge Platform |
-| Persona | Reference Entity | Platform Configuration |
-| User | Reference Entity | Identity Management |
-| Migration Intelligence | Derived Object | Migration Engine |
-| Persona Intelligence | Derived Object | Persona Engine |
-| Processing Context | Derived Object | Processing Pipeline |
+| Domain Object          | Classification   | Owner                  |
+| ---------------------- | ---------------- | ---------------------- |
+| Migration Project      | Aggregate Root   | Workspace              |
+| Workspace              | Aggregate Root   | Organization           |
+| Knowledge Item         | Aggregate Root   | Knowledge Platform     |
+| Evidence Record        | Aggregate Root   | Knowledge Platform     |
+| Generated Report       | Aggregate Root   | Reporting Platform     |
+| Technology             | Reference Entity | Knowledge Platform     |
+| Technology Version     | Reference Entity | Technology             |
+| Compatibility Rule     | Reference Entity | Knowledge Platform     |
+| Migration Rule         | Reference Entity | Knowledge Platform     |
+| Persona                | Reference Entity | Platform Configuration |
+| User                   | Reference Entity | Identity Management    |
+| Migration Intelligence | Derived Object   | Migration Engine       |
+| Persona Intelligence   | Derived Object   | Persona Engine         |
+| Processing Context     | Derived Object   | Processing Pipeline    |
 
 ---
 
@@ -690,6 +691,7 @@ Relationships between aggregates should be established using stable identifiers 
 This approach minimizes coupling while allowing each aggregate to evolve independently.
 
 The domain model defined in this section serves as the conceptual foundation for the logical data model described in the following sections.
+
 # Entity Relationships
 
 The Migration Intelligence Platform is built upon a network of interconnected domain entities.
@@ -1117,12 +1119,12 @@ References:
 
 The platform recognizes four categories of relationships.
 
-| Relationship Type | Description |
-|-------------------|-------------|
-| Ownership | Parent controls lifecycle of child. |
-| Reference | Independent entities linked by stable identifiers. |
-| Association | Temporary or contextual relationship without ownership. |
-| Derivation | Generated entity produced from one or more source entities. |
+| Relationship Type | Description                                                 |
+| ----------------- | ----------------------------------------------------------- |
+| Ownership         | Parent controls lifecycle of child.                         |
+| Reference         | Independent entities linked by stable identifiers.          |
+| Association       | Temporary or contextual relationship without ownership.     |
+| Derivation        | Generated entity produced from one or more source entities. |
 
 Using explicit relationship types simplifies reasoning about persistence and lifecycle management.
 
@@ -1182,14 +1184,14 @@ Version ambiguity shall be avoided wherever possible.
 
 The logical model defines the following lifecycle behaviors.
 
-| Parent Entity | Child Entity | Logical Behavior |
-|---------------|--------------|------------------|
-| Workspace | Project Membership | Cascade removal of membership only |
-| Migration Project | Uploaded Documents | Cascade archive |
-| Migration Project | Reports | Preserve reports; retain historical reference |
-| Knowledge Item | Evidence References | Preserve evidence; remove association only |
-| Technology | Technology Version | Cascade archive |
-| User | Generated Reports | Preserve reports; anonymize ownership if required |
+| Parent Entity     | Child Entity        | Logical Behavior                                  |
+| ----------------- | ------------------- | ------------------------------------------------- |
+| Workspace         | Project Membership  | Cascade removal of membership only                |
+| Migration Project | Uploaded Documents  | Cascade archive                                   |
+| Migration Project | Reports             | Preserve reports; retain historical reference     |
+| Knowledge Item    | Evidence References | Preserve evidence; remove association only        |
+| Technology        | Technology Version  | Cascade archive                                   |
+| User              | Generated Reports   | Preserve reports; anonymize ownership if required |
 
 The architecture favors preservation of organizational knowledge over destructive deletion.
 
@@ -1229,6 +1231,7 @@ Knowledge Items
 ```
 
 This conceptual model defines the business relationships that the logical data model and physical persistence layer shall implement while remaining independent of any specific database technology.
+
 # Logical Data Model
 
 The logical data model defines how domain entities are represented within persistent storage.
@@ -1252,12 +1255,12 @@ Implementation-specific schemas shall preserve the semantics defined in this sec
 
 Persistent information within the platform is grouped into four logical categories.
 
-| Category | Purpose |
-|----------|---------|
-| Operational Data | Supports day-to-day platform operations. |
-| Knowledge Data | Represents reusable organizational migration knowledge. |
-| Reference Data | Shared definitions reused across the platform. |
-| Historical Data | Preserves completed projects and organizational memory. |
+| Category         | Purpose                                                 |
+| ---------------- | ------------------------------------------------------- |
+| Operational Data | Supports day-to-day platform operations.                |
+| Knowledge Data   | Represents reusable organizational migration knowledge. |
+| Reference Data   | Shared definitions reused across the platform.          |
+| Historical Data  | Preserves completed projects and organizational memory. |
 
 This separation allows each category to evolve independently while maintaining consistent business semantics.
 
@@ -1786,17 +1789,17 @@ Their persistence is optional from a business perspective and should never repla
 
 # Logical Storage Overview
 
-| Logical Store | Primary Contents |
-|---------------|------------------|
-| Workspace Repository | Workspaces, Membership, Preferences |
-| Project Repository | Migration Projects, Documents |
-| Knowledge Repository | Knowledge Items, Migration Rules |
-| Compatibility Repository | Compatibility Rules |
-| Evidence Repository | Evidence Records |
-| Technology Catalog | Technologies, Versions |
-| Report Repository | Generated Reports |
-| Identity Repository | Users, Personas |
-| Audit Repository | Audit History |
+| Logical Store            | Primary Contents                    |
+| ------------------------ | ----------------------------------- |
+| Workspace Repository     | Workspaces, Membership, Preferences |
+| Project Repository       | Migration Projects, Documents       |
+| Knowledge Repository     | Knowledge Items, Migration Rules    |
+| Compatibility Repository | Compatibility Rules                 |
+| Evidence Repository      | Evidence Records                    |
+| Technology Catalog       | Technologies, Versions              |
+| Report Repository        | Generated Reports                   |
+| Identity Repository      | Users, Personas                     |
+| Audit Repository         | Audit History                       |
 
 These logical repositories define ownership boundaries only.
 
@@ -1817,6 +1820,7 @@ The logical data model shall satisfy the following requirements.
 - Business semantics remain independent of storage technology.
 
 This logical model serves as the blueprint from which physical schemas, APIs, repositories, and persistence services shall be implemented.
+
 # Storage Strategy
 
 The Migration Intelligence Platform adopts a logical storage strategy that separates data according to its business characteristics rather than forcing all information into a single persistence model.
@@ -2174,15 +2178,15 @@ Archiving shall never compromise organizational learning.
 
 Different categories of information have different retention requirements.
 
-| Data Category | Retention Strategy |
-|---------------|--------------------|
-| Active Projects | Retain until completed or archived |
+| Data Category       | Retention Strategy                                                |
+| ------------------- | ----------------------------------------------------------------- |
+| Active Projects     | Retain until completed or archived                                |
 | Historical Projects | Retain indefinitely unless organizational policy requires removal |
-| Knowledge Items | Retain indefinitely with version history |
-| Evidence Records | Retain indefinitely to preserve provenance |
-| Reports | Retain as historical project artifacts |
-| Audit Records | Retain according to organizational governance policies |
-| Derived Objects | Regenerate when practical; retention optional |
+| Knowledge Items     | Retain indefinitely with version history                          |
+| Evidence Records    | Retain indefinitely to preserve provenance                        |
+| Reports             | Retain as historical project artifacts                            |
+| Audit Records       | Retain according to organizational governance policies            |
+| Derived Objects     | Regenerate when practical; retention optional                     |
 
 Retention policies should prioritize organizational learning over storage optimization.
 

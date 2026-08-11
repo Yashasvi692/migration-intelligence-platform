@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                                        |
+| ------------- | -------------------------------------------- |
 | Document Name | Enterprise Connector Framework Specification |
-| Document ID | 07_connector_framework |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 07_connector_framework                       |
+| Version       | 1.0                                          |
+| Status        | Final                                        |
+| Owner         | Platform Architecture Team                   |
+| Last Updated  | July 2026                                    |
 
 ---
 
@@ -171,6 +171,7 @@ The framework explicitly does **not**:
 - Produce migration recommendations
 
 These responsibilities belong to downstream platform components.
+
 # Connector Model
 
 The Enterprise Connector Framework represents external integrations through a standardized Connector Model.
@@ -623,6 +624,7 @@ Published Canonical Artifacts shall:
 - Remain independent of connector implementation
 
 Published artifacts become the authoritative inputs for the Context Intelligence Engine.
+
 # Authentication Model
 
 The Enterprise Connector Framework shall establish secure and authorized communication with external systems before performing any discovery or acquisition activities.
@@ -897,16 +899,17 @@ Connectors that do not satisfy these requirements shall not be considered framew
 
 The Enterprise Connector Framework shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Source Independent | External systems are accessed through a common abstraction. |
-| Incremental | Synchronization minimizes unnecessary reacquisition. |
-| Traceable | Every Canonical Artifact retains its origin. |
-| Consistent | All connectors implement the same logical lifecycle. |
-| Extensible | New connectors integrate without affecting existing platform services. |
-| Technology Independent | Connector contracts remain independent of specific APIs or protocols. |
+| Characteristic         | Description                                                            |
+| ---------------------- | ---------------------------------------------------------------------- |
+| Source Independent     | External systems are accessed through a common abstraction.            |
+| Incremental            | Synchronization minimizes unnecessary reacquisition.                   |
+| Traceable              | Every Canonical Artifact retains its origin.                           |
+| Consistent             | All connectors implement the same logical lifecycle.                   |
+| Extensible             | New connectors integrate without affecting existing platform services. |
+| Technology Independent | Connector contracts remain independent of specific APIs or protocols.  |
 
 These characteristics ensure that the Connector Framework provides reliable, scalable, and consistent acquisition capabilities for the Migration Intelligence Platform.
+
 # Output Contract
 
 The Enterprise Connector Framework publishes a single canonical output:
@@ -1014,15 +1017,15 @@ Failures affecting one external resource or Connection shall not invalidate succ
 
 Logical connector errors include:
 
-| Category | Description |
-|----------|-------------|
-| Configuration Error | Connection configuration is invalid or incomplete. |
-| Authentication Error | Authentication or authorization fails. |
-| Discovery Error | External resources cannot be enumerated. |
-| Acquisition Error | Resource content cannot be retrieved. |
-| Normalization Error | Canonical Artifact cannot be produced consistently. |
-| Synchronization Error | External changes cannot be synchronized correctly. |
-| Publication Error | Canonical Artifact cannot be published safely. |
+| Category              | Description                                         |
+| --------------------- | --------------------------------------------------- |
+| Configuration Error   | Connection configuration is invalid or incomplete.  |
+| Authentication Error  | Authentication or authorization fails.              |
+| Discovery Error       | External resources cannot be enumerated.            |
+| Acquisition Error     | Resource content cannot be retrieved.               |
+| Normalization Error   | Canonical Artifact cannot be produced consistently. |
+| Synchronization Error | External changes cannot be synchronized correctly.  |
+| Publication Error     | Canonical Artifact cannot be published safely.      |
 
 Errors shall be classified consistently across all connectors.
 

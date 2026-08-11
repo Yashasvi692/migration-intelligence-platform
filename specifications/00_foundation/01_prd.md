@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                         |
+| ------------- | ----------------------------- |
 | Document Name | Product Requirements Document |
-| Document ID | 01_prd |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Product Management |
-| Last Updated | July 2026 |
+| Document ID   | 01_prd                        |
+| Version       | 1.0                           |
+| Status        | Final                         |
+| Owner         | Product Management            |
+| Last Updated  | July 2026                     |
 
 ---
 
@@ -284,6 +284,7 @@ Migration intelligence includes:
 - identified risks
 
 Migration intelligence represents the primary output of the platform.
+
 # User Personas
 
 The Migration Intelligence Platform serves multiple stakeholders across an organization.
@@ -783,6 +784,7 @@ Migration intelligence is transformed into:
 Generated intelligence is stored within the organizational knowledge repository for future reuse.
 
 The migration project is archived while remaining searchable.
+
 # Functional Requirements
 
 The Migration Intelligence Platform is organized into a collection of major product capabilities.
@@ -1211,6 +1213,7 @@ The platform shall generate an implementation roadmap describing the recommended
 - Recommendations shall always reference supporting evidence.
 - Migration intelligence shall remain explainable.
 - AI shall never generate unsupported migration rules.
+
 # Capability 6 — Compatibility Intelligence
 
 ## Overview
@@ -1593,6 +1596,7 @@ Administrative actions shall be recorded for auditing and operational review.
 - Administrative capabilities shall require appropriate authorization.
 - Audit records shall be immutable.
 - Validation actions shall preserve historical decisions.
+
 # Non-Functional Requirements
 
 The Migration Intelligence Platform shall satisfy the following quality attributes in addition to all functional requirements.

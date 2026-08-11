@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                              |
+| ------------- | ---------------------------------- |
 | Document Name | Workspace Experience Specification |
-| Document ID | 12_frontend |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 12_frontend                        |
+| Version       | 1.0                                |
+| Status        | Final                              |
+| Owner         | Platform Architecture Team         |
+| Last Updated  | July 2026                          |
 
 ---
 
@@ -163,6 +163,7 @@ The Workspace Experience explicitly does **not**:
 - Coordinate platform services
 
 These responsibilities belong to the Backend Platform and specialized platform engines.
+
 # Workspace Model
 
 The Workspace Experience is organized as a collection of logical workspaces.
@@ -423,16 +424,17 @@ This separation enables consistent user experiences while preserving the archite
 
 The Workspace Model exhibits the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Workspace-Oriented | User experience is organized around responsibilities rather than screens. |
-| Workflow-Centric | Workspaces align with complete business operations. |
-| Artifact-Driven | Workspaces consume canonical platform artifacts. |
-| Explainable | Presented information remains traceable to backend outputs. |
-| Consistent | Equivalent artifacts are presented uniformly across workspaces. |
-| Technology Independent | Workspace definitions remain independent of rendering technologies. |
+| Characteristic         | Description                                                               |
+| ---------------------- | ------------------------------------------------------------------------- |
+| Workspace-Oriented     | User experience is organized around responsibilities rather than screens. |
+| Workflow-Centric       | Workspaces align with complete business operations.                       |
+| Artifact-Driven        | Workspaces consume canonical platform artifacts.                          |
+| Explainable            | Presented information remains traceable to backend outputs.               |
+| Consistent             | Equivalent artifacts are presented uniformly across workspaces.           |
+| Technology Independent | Workspace definitions remain independent of rendering technologies.       |
 
 The Workspace Model provides the logical interaction structure through which users engage with the Migration Intelligence Platform while preserving the evidence-first architecture established throughout the platform.
+
 # Interaction Model
 
 The Workspace Experience enables users to interact with the Migration Intelligence Platform through a standardized Interaction Model.
@@ -699,16 +701,17 @@ Canonical platform artifacts remain the authoritative source of business informa
 
 The Interaction Model exhibits the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| User-Centered | Interactions are organized around user goals and responsibilities. |
-| Workflow-Oriented | User actions align with backend workflows. |
-| Artifact-Driven | Interactions operate on canonical platform artifacts. |
-| Explainable | Presented information remains traceable to backend outputs. |
-| Responsive | User feedback reflects workflow and system state. |
+| Characteristic         | Description                                                           |
+| ---------------------- | --------------------------------------------------------------------- |
+| User-Centered          | Interactions are organized around user goals and responsibilities.    |
+| Workflow-Oriented      | User actions align with backend workflows.                            |
+| Artifact-Driven        | Interactions operate on canonical platform artifacts.                 |
+| Explainable            | Presented information remains traceable to backend outputs.           |
+| Responsive             | User feedback reflects workflow and system state.                     |
 | Technology Independent | Interaction concepts remain independent of UI frameworks and devices. |
 
 These characteristics ensure that the Workspace Experience provides a consistent, explainable, and workflow-oriented interaction model while preserving the architectural separation between user experience, backend operations, and platform intelligence.
+
 # Output Contract
 
 The Workspace Experience publishes a single canonical presentation output:
@@ -834,14 +837,14 @@ Presentation failures shall not invalidate successfully available platform infor
 
 Presentation errors include:
 
-| Category | Description |
-|----------|-------------|
-| Navigation Error | Requested workspace cannot be resolved. |
-| Artifact Error | Required platform artifacts are unavailable. |
-| Presentation Error | Workspace View cannot be assembled correctly. |
-| Interaction Error | Requested interaction cannot be completed. |
-| Synchronization Error | Workspace state differs from backend state. |
-| Rendering Error | Rendering technology cannot present the Workspace View correctly. |
+| Category              | Description                                                       |
+| --------------------- | ----------------------------------------------------------------- |
+| Navigation Error      | Requested workspace cannot be resolved.                           |
+| Artifact Error        | Required platform artifacts are unavailable.                      |
+| Presentation Error    | Workspace View cannot be assembled correctly.                     |
+| Interaction Error     | Requested interaction cannot be completed.                        |
+| Synchronization Error | Workspace state differs from backend state.                       |
+| Rendering Error       | Rendering technology cannot present the Workspace View correctly. |
 
 Errors shall be communicated consistently across all workspaces.
 

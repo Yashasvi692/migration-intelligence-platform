@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                                     |
+| ------------- | ----------------------------------------- |
 | Document Name | Context Intelligence Engine Specification |
-| Document ID | 04_context_engine |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 04_context_engine                         |
+| Version       | 1.0                                       |
+| Status        | Final                                     |
+| Owner         | Platform Architecture Team                |
+| Last Updated  | July 2026                                 |
 
 ---
 
@@ -191,6 +191,7 @@ The engine explicitly does **not**:
 - Generate reports
 
 Those responsibilities belong to downstream platform components.
+
 # Supported Inputs
 
 The Context Intelligence Engine shall accept a wide variety of project artifacts.
@@ -205,14 +206,14 @@ The engine shall process each artifact according to its characteristics while ex
 
 The engine organizes inputs into the following logical categories.
 
-| Category | Purpose |
-|-----------|---------|
-| Source Artifacts | Describe application implementation. |
-| Configuration Artifacts | Describe runtime behavior and deployment. |
-| Dependency Artifacts | Describe technology dependencies. |
-| Documentation Artifacts | Describe architecture and operational knowledge. |
-| Infrastructure Artifacts | Describe environments and cloud resources. |
-| User-Provided Context | Describe migration intent and business objectives. |
+| Category                 | Purpose                                            |
+| ------------------------ | -------------------------------------------------- |
+| Source Artifacts         | Describe application implementation.               |
+| Configuration Artifacts  | Describe runtime behavior and deployment.          |
+| Dependency Artifacts     | Describe technology dependencies.                  |
+| Documentation Artifacts  | Describe architecture and operational knowledge.   |
+| Infrastructure Artifacts | Describe environments and cloud resources.         |
+| User-Provided Context    | Describe migration intent and business objectives. |
 
 These categories represent logical classifications rather than file formats.
 
@@ -636,6 +637,7 @@ Every observation shall remain traceable to:
 New artifact types shall integrate by extending acquisition, classification, and extraction capabilities without modifying downstream processing stages.
 
 The remainder of the pipeline shall remain unchanged regardless of future input types.
+
 # Context Model
 
 The Context Model is the canonical representation of a migration project produced by the Context Intelligence Engine.
@@ -1034,16 +1036,17 @@ Corrections shall create updated observations while preserving historical proces
 
 The Context Model shall exhibit the following qualities.
 
-| Characteristic | Description |
-|---------------|-------------|
-| Structured | Organized into well-defined semantic views. |
-| Explainable | Every observation is traceable to its source. |
-| Extensible | New views may be introduced without redesign. |
+| Characteristic         | Description                                         |
+| ---------------------- | --------------------------------------------------- |
+| Structured             | Organized into well-defined semantic views.         |
+| Explainable            | Every observation is traceable to its source.       |
+| Extensible             | New views may be introduced without redesign.       |
 | Technology Independent | Independent of programming languages and platforms. |
-| Versionable | Supports historical evolution. |
-| Reusable | Shared by all downstream platform components. |
+| Versionable            | Supports historical evolution.                      |
+| Reusable               | Shared by all downstream platform components.       |
 
 The Context Model represents the authoritative technical understanding of a migration project and serves as the primary contract between the Context Intelligence Engine and every subsequent subsystem in the Migration Intelligence Platform.
+
 # Context Analysis Capabilities
 
 The Context Intelligence Engine constructs the Context Model through a collection of specialized analysis capabilities.
@@ -1362,13 +1365,13 @@ The specific scoring algorithm is implementation-defined.
 
 Logical confidence categories include:
 
-| Level | Meaning |
-|--------|---------|
+| Level    | Meaning                                           |
+| -------- | ------------------------------------------------- |
 | Verified | Supported by multiple authoritative observations. |
-| High | Strong deterministic evidence. |
-| Medium | Reasonably supported but incomplete. |
-| Low | Weak or ambiguous evidence. |
-| Unknown | Insufficient information for reliable assessment. |
+| High     | Strong deterministic evidence.                    |
+| Medium   | Reasonably supported but incomplete.              |
+| Low      | Weak or ambiguous evidence.                       |
+| Unknown  | Insufficient information for reliable assessment. |
 
 These categories communicate reliability without prescribing numeric thresholds.
 
@@ -1410,6 +1413,7 @@ Examples include:
 No capability owns the complete Context Model.
 
 Instead, each contributes observations that collectively form the platform's authoritative understanding of the migration project.
+
 # Output Contract
 
 The Context Intelligence Engine publishes a single canonical output:
@@ -1533,14 +1537,14 @@ Failures affecting one artifact should not invalidate successfully processed art
 
 Logical error categories include:
 
-| Category | Description |
-|----------|-------------|
-| Acquisition Error | Artifact cannot be acquired or accessed. |
-| Classification Error | Artifact type cannot be determined. |
-| Extraction Error | Content cannot be extracted reliably. |
-| Validation Error | Extracted observations are inconsistent. |
-| Normalization Error | Observations cannot be normalized deterministically. |
-| Processing Error | Unexpected internal processing failure. |
+| Category             | Description                                          |
+| -------------------- | ---------------------------------------------------- |
+| Acquisition Error    | Artifact cannot be acquired or accessed.             |
+| Classification Error | Artifact type cannot be determined.                  |
+| Extraction Error     | Content cannot be extracted reliably.                |
+| Validation Error     | Extracted observations are inconsistent.             |
+| Normalization Error  | Observations cannot be normalized deterministically. |
+| Processing Error     | Unexpected internal processing failure.              |
 
 Errors shall be classified consistently across the engine.
 

@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                                                   |
+| ------------- | ------------------------------------------------------- |
 | Document Name | Intelligent Retrieval & Evidence Platform Specification |
-| Document ID | 06_retrieval_platform |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 06_retrieval_platform                                   |
+| Version       | 1.0                                                     |
+| Status        | Final                                                   |
+| Owner         | Platform Architecture Team                              |
+| Last Updated  | July 2026                                               |
 
 ---
 
@@ -177,6 +177,7 @@ The platform explicitly does **not**:
 - Generate stakeholder-specific reports
 
 Those responsibilities belong to other platform subsystems.
+
 # Retrieval Model
 
 The Intelligent Retrieval & Evidence Platform represents retrieval as the process of constructing an Evidence Package from one or more knowledge sources.
@@ -652,6 +653,7 @@ Published packages shall remain:
 - Version identifiable
 
 The Retrieval Platform shall not modify the package after publication.
+
 # Query Understanding
 
 The Intelligent Retrieval & Evidence Platform shall interpret retrieval requests before attempting evidence discovery.
@@ -976,16 +978,17 @@ Quality improvement shall preserve retrieval traceability.
 
 The Intelligent Retrieval & Evidence Platform shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Context-Aware | Retrieval adapts to the migration context. |
-| Multi-Strategy | Multiple retrieval approaches may cooperate. |
-| Multi-Source | Evidence is assembled across diverse knowledge sources. |
-| Explainable | Every retrieved item remains traceable. |
-| Hybrid | Strategy combinations improve retrieval quality. |
+| Characteristic         | Description                                                            |
+| ---------------------- | ---------------------------------------------------------------------- |
+| Context-Aware          | Retrieval adapts to the migration context.                             |
+| Multi-Strategy         | Multiple retrieval approaches may cooperate.                           |
+| Multi-Source           | Evidence is assembled across diverse knowledge sources.                |
+| Explainable            | Every retrieved item remains traceable.                                |
+| Hybrid                 | Strategy combinations improve retrieval quality.                       |
 | Technology Independent | Retrieval contracts remain independent of implementation technologies. |
 
 Collectively, these characteristics enable the Retrieval Platform to deliver high-quality, explainable Evidence Packages that support accurate migration reasoning.
+
 # Output Contract
 
 The Intelligent Retrieval & Evidence Platform publishes a single canonical output:
@@ -1101,14 +1104,14 @@ Retrieval failures affecting one source should not invalidate successfully retri
 
 Logical retrieval errors include:
 
-| Category | Description |
-|----------|-------------|
-| Request Error | Retrieval request is incomplete or invalid. |
-| Source Error | A retrieval source cannot be accessed. |
-| Strategy Error | A retrieval strategy cannot be executed successfully. |
-| Ranking Error | Candidate evidence cannot be ranked consistently. |
-| Aggregation Error | Evidence cannot be assembled correctly. |
-| Publication Error | Evidence Package cannot be published safely. |
+| Category          | Description                                           |
+| ----------------- | ----------------------------------------------------- |
+| Request Error     | Retrieval request is incomplete or invalid.           |
+| Source Error      | A retrieval source cannot be accessed.                |
+| Strategy Error    | A retrieval strategy cannot be executed successfully. |
+| Ranking Error     | Candidate evidence cannot be ranked consistently.     |
+| Aggregation Error | Evidence cannot be assembled correctly.               |
+| Publication Error | Evidence Package cannot be published safely.          |
 
 Errors shall be categorized consistently for operational visibility.
 

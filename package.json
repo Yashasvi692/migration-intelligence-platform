@@ -5,5 +5,12 @@
   "description": "Enterprise platform for evidence-backed software migration intelligence",
   "engines": {
     "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "ruff check . && mypy backend/src"
   }
 }

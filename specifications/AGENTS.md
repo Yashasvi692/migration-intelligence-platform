@@ -61,12 +61,12 @@ The repository contains multiple forms of documentation.
 
 Each serves a different purpose.
 
-| Document | Purpose |
-|----------|----------|
-| README | Repository guide |
-| Specifications | Architecture |
-| TASKS | Implementation roadmap |
-| Source Code | Platform implementation |
+| Document       | Purpose                 |
+| -------------- | ----------------------- |
+| README         | Repository guide        |
+| Specifications | Architecture            |
+| TASKS          | Implementation roadmap  |
+| Source Code    | Platform implementation |
 
 The architectural specifications are the canonical source of truth.
 
@@ -298,18 +298,18 @@ Lower-level specifications must never contradict higher-level decisions.
 
 Every subsystem owns one canonical output.
 
-| Component | Canonical Artifact |
-|------------|-------------------|
-| Connector Framework | Canonical Artifact |
-| Context Engine | Context Model |
-| Knowledge Platform | Knowledge Item |
-| Retrieval Platform | Evidence Package |
+| Component              | Canonical Artifact     |
+| ---------------------- | ---------------------- |
+| Connector Framework    | Canonical Artifact     |
+| Context Engine         | Context Model          |
+| Knowledge Platform     | Knowledge Item         |
+| Retrieval Platform     | Evidence Package       |
 | Migration Intelligence | Migration Intelligence |
-| Persona Engine | Persona Intelligence |
-| AI Orchestration | Capability Response |
-| Backend | Workflow Result |
-| Workspace | Workspace View |
-| Reporting | Published Report |
+| Persona Engine         | Persona Intelligence   |
+| AI Orchestration       | Capability Response    |
+| Backend                | Workflow Result        |
+| Workspace              | Workspace View         |
+| Reporting              | Published Report       |
 
 Subsystems exchange these artifacts.
 

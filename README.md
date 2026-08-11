@@ -55,4 +55,18 @@ Copy `.env.example` to `.env` and adjust values for your local setup:
 cp .env.example .env
 ```
 
+### AI Providers
+
+The backend supports multiple LLM providers behind the `AIProvider` interface:
+
+| Provider          | Type key     | Required env var     | Default model           |
+| ----------------- | ------------ | -------------------- | ----------------------- |
+| OpenAI            | `openai`     | `OPENAI_API_KEY`     | `gpt-4o-mini`           |
+| OpenRouter        | `openrouter` | `OPENROUTER_API_KEY` | `openai/gpt-4o-mini`    |
+| Local (LM Studio) | `local`      | —                    | `local-model`           |
+| Mock (testing)    | `mock`       | —                    | `mock-model`            |
+| Google Gemini     | `gemini`     | `GEMINI_API_KEY`     | `gemini-2.5-flash-lite` |
+
+Select the active provider with `LLM_PROVIDER` (defaults to `mock`). Configure the Gemini model with `LLM_MODEL`. See `.env.example` for all options.
+
 See `TASKS.md` for the implementation roadmap. See `specifications/` for the complete platform architecture.

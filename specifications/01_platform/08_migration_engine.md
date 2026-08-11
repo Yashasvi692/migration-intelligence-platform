@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                                       |
+| ------------- | ------------------------------------------- |
 | Document Name | Migration Intelligence Engine Specification |
-| Document ID | 08_migration_engine |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 08_migration_engine                         |
+| Version       | 1.0                                         |
+| Status        | Final                                       |
+| Owner         | Platform Architecture Team                  |
+| Last Updated  | July 2026                                   |
 
 ---
 
@@ -179,6 +179,7 @@ The engine explicitly does **not**:
 - Produce stakeholder-specific reports
 
 Those responsibilities belong to other platform subsystems.
+
 # Intelligence Model
 
 The Migration Intelligence Engine represents reasoning outcomes through a structured Intelligence Model.
@@ -468,13 +469,13 @@ The confidence algorithm is implementation-defined.
 
 Logical confidence categories include:
 
-| Level | Meaning |
-|--------|---------|
-| Verified | Strong deterministic and evidence-backed support. |
-| High | High-quality organizational evidence. |
-| Medium | Sufficient evidence with some uncertainty. |
-| Low | Limited or incomplete evidence. |
-| Exploratory | Hypothesis requiring additional validation. |
+| Level       | Meaning                                           |
+| ----------- | ------------------------------------------------- |
+| Verified    | Strong deterministic and evidence-backed support. |
+| High        | High-quality organizational evidence.             |
+| Medium      | Sufficient evidence with some uncertainty.        |
+| Low         | Limited or incomplete evidence.                   |
+| Exploratory | Hypothesis requiring additional validation.       |
 
 Confidence shall remain independently traceable.
 
@@ -548,16 +549,17 @@ Each category contributes independently to the overall Migration Intelligence ar
 
 The Migration Intelligence produced by the engine shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Evidence-Backed | Every conclusion references supporting evidence. |
-| Explainable | Reasoning remains traceable from conclusion to source. |
-| Context-Aware | Intelligence reflects the specific migration project. |
-| Structured | Outputs follow a consistent canonical model. |
-| Confidence-Assessed | Every major outcome includes an explicit confidence assessment. |
+| Characteristic         | Description                                                        |
+| ---------------------- | ------------------------------------------------------------------ |
+| Evidence-Backed        | Every conclusion references supporting evidence.                   |
+| Explainable            | Reasoning remains traceable from conclusion to source.             |
+| Context-Aware          | Intelligence reflects the specific migration project.              |
+| Structured             | Outputs follow a consistent canonical model.                       |
+| Confidence-Assessed    | Every major outcome includes an explicit confidence assessment.    |
 | Technology Independent | The model is independent of reasoning implementation technologies. |
 
 The Intelligence Model serves as the authoritative representation of migration reasoning throughout the Migration Intelligence Platform.
+
 # Reasoning Pipeline
 
 The Migration Intelligence Engine follows a standardized Reasoning Pipeline that transforms technical context and curated evidence into structured Migration Intelligence.
@@ -875,16 +877,17 @@ The resulting Migration Intelligence artifact shall preserve complete explainabi
 
 The Reasoning Pipeline shall exhibit the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Sequential | Logical stages build upon previous results. |
-| Evidence-Driven | Every reasoning stage operates on validated evidence. |
-| Explainable | Every conclusion remains traceable. |
-| Deterministic First | Explicit rules take precedence where applicable. |
-| Iterative | Stages may be revisited if new evidence becomes available. |
+| Characteristic         | Description                                                      |
+| ---------------------- | ---------------------------------------------------------------- |
+| Sequential             | Logical stages build upon previous results.                      |
+| Evidence-Driven        | Every reasoning stage operates on validated evidence.            |
+| Explainable            | Every conclusion remains traceable.                              |
+| Deterministic First    | Explicit rules take precedence where applicable.                 |
+| Iterative              | Stages may be revisited if new evidence becomes available.       |
 | Technology Independent | Pipeline behavior is independent of implementation technologies. |
 
 These characteristics ensure that the Migration Intelligence Engine produces reliable, transparent, and reproducible reasoning outcomes across diverse migration scenarios.
+
 # Output Contract
 
 The Migration Intelligence Engine publishes a single canonical output:
@@ -1006,15 +1009,15 @@ Failures affecting individual reasoning stages shall not invalidate successfully
 
 Logical reasoning errors include:
 
-| Category | Description |
-|----------|-------------|
-| Context Error | Decision Context is incomplete or inconsistent. |
-| Evidence Error | Required Evidence Package is unavailable or insufficient. |
-| Deterministic Analysis Error | Rule-based analysis cannot be completed. |
-| Reasoning Error | Evidence synthesis cannot produce a reliable conclusion. |
-| Validation Error | Recommendations fail consistency or evidence validation. |
-| Intelligence Assembly Error | Migration Intelligence cannot be assembled correctly. |
-| Publication Error | Migration Intelligence cannot be published safely. |
+| Category                     | Description                                               |
+| ---------------------------- | --------------------------------------------------------- |
+| Context Error                | Decision Context is incomplete or inconsistent.           |
+| Evidence Error               | Required Evidence Package is unavailable or insufficient. |
+| Deterministic Analysis Error | Rule-based analysis cannot be completed.                  |
+| Reasoning Error              | Evidence synthesis cannot produce a reliable conclusion.  |
+| Validation Error             | Recommendations fail consistency or evidence validation.  |
+| Intelligence Assembly Error  | Migration Intelligence cannot be assembled correctly.     |
+| Publication Error            | Migration Intelligence cannot be published safely.        |
 
 Errors shall be classified consistently across all reasoning activities.
 

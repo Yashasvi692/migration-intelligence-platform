@@ -6,14 +6,14 @@
 
 # Document Information
 
-| Property | Value |
-|----------|-------|
+| Property      | Value                          |
+| ------------- | ------------------------------ |
 | Document Name | Platform Runtime Specification |
-| Document ID | 13_deployment |
-| Version | 1.0 |
-| Status | Final |
-| Owner | Platform Architecture Team |
-| Last Updated | July 2026 |
+| Document ID   | 13_deployment                  |
+| Version       | 1.0                            |
+| Status        | Final                          |
+| Owner         | Platform Architecture Team     |
+| Last Updated  | July 2026                      |
 
 ---
 
@@ -158,6 +158,7 @@ The Platform Runtime explicitly does **not**:
 - Store organizational knowledge
 
 These responsibilities belong to the architectural layers defined by previous specifications.
+
 # Runtime Model
 
 The Platform Runtime is organized into logical Execution Domains.
@@ -382,16 +383,17 @@ Configuration shall remain external to platform business logic.
 
 The Runtime Model exhibits the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Domain-Oriented | Runtime is organized around execution responsibilities rather than infrastructure. |
-| Service-Based | Execution Domains host cohesive platform services. |
-| Contract-Driven | Domain communication follows established service contracts. |
-| Scalable | Domains may evolve independently as operational demands grow. |
-| Resilient | Failures may be isolated within execution boundaries where practical. |
-| Technology Independent | Runtime structure remains independent of deployment technologies. |
+| Characteristic         | Description                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| Domain-Oriented        | Runtime is organized around execution responsibilities rather than infrastructure. |
+| Service-Based          | Execution Domains host cohesive platform services.                                 |
+| Contract-Driven        | Domain communication follows established service contracts.                        |
+| Scalable               | Domains may evolve independently as operational demands grow.                      |
+| Resilient              | Failures may be isolated within execution boundaries where practical.              |
+| Technology Independent | Runtime structure remains independent of deployment technologies.                  |
 
 The Runtime Model provides the logical execution architecture required to operate the Migration Intelligence Platform consistently across diverse runtime environments while preserving the responsibilities defined throughout the architectural specifications.
+
 # Runtime Interaction Model
 
 The Platform Runtime coordinates execution through a standardized Runtime Interaction Model.
@@ -626,16 +628,17 @@ Runtime state shall be recoverable wherever practical.
 
 The Runtime Interaction Model exhibits the following characteristics.
 
-| Characteristic | Description |
-|----------------|-------------|
-| Contract-Driven | All interactions follow established service contracts. |
-| Coordinated | Execution Domains collaborate through defined responsibilities. |
-| Consistent | Equivalent interactions follow equivalent execution paths. |
-| Observable | Runtime activities remain visible for operational monitoring. |
-| Recoverable | Runtime interactions support graceful recovery from failures. |
+| Characteristic         | Description                                                      |
+| ---------------------- | ---------------------------------------------------------------- |
+| Contract-Driven        | All interactions follow established service contracts.           |
+| Coordinated            | Execution Domains collaborate through defined responsibilities.  |
+| Consistent             | Equivalent interactions follow equivalent execution paths.       |
+| Observable             | Runtime activities remain visible for operational monitoring.    |
+| Recoverable            | Runtime interactions support graceful recovery from failures.    |
 | Technology Independent | Interaction concepts remain independent of transport mechanisms. |
 
 The Runtime Interaction Model provides the operational collaboration framework through which Execution Domains cooperate while preserving architectural independence, service boundaries, and platform consistency.
+
 # Output Contract
 
 The Platform Runtime publishes a single canonical operational output:
@@ -756,14 +759,14 @@ Failures affecting individual Execution Domains shall be isolated wherever pract
 
 Runtime errors include:
 
-| Category | Description |
-|----------|-------------|
-| Execution Error | A runtime component cannot execute correctly. |
-| Communication Error | Runtime interaction between domains fails. |
-| Configuration Error | Runtime configuration is invalid or unavailable. |
-| Resource Error | Required runtime resources are unavailable. |
+| Category              | Description                                        |
+| --------------------- | -------------------------------------------------- |
+| Execution Error       | A runtime component cannot execute correctly.      |
+| Communication Error   | Runtime interaction between domains fails.         |
+| Configuration Error   | Runtime configuration is invalid or unavailable.   |
+| Resource Error        | Required runtime resources are unavailable.        |
 | Synchronization Error | Runtime state becomes inconsistent across domains. |
-| Publication Error | Runtime State cannot be published safely. |
+| Publication Error     | Runtime State cannot be published safely.          |
 
 Errors shall be classified consistently across all execution domains.
 

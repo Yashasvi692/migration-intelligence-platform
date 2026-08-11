@@ -24,13 +24,13 @@ The repository follows a Specification-Driven Development (SDD) methodology.
 
 Each document has a distinct purpose.
 
-| Document | Purpose |
-|-----------|---------|
-| README.md | Repository overview and onboarding |
-| specifications/ | Defines the platform architecture |
-| AGENTS.md | Defines engineering governance |
-| TASKS.md | Defines the implementation roadmap |
-| Source Code | Implements approved tasks |
+| Document        | Purpose                            |
+| --------------- | ---------------------------------- |
+| README.md       | Repository overview and onboarding |
+| specifications/ | Defines the platform architecture  |
+| AGENTS.md       | Defines engineering governance     |
+| TASKS.md        | Defines the implementation roadmap |
+| Source Code     | Implements approved tasks          |
 
 The architectural specifications remain the canonical source of truth.
 
@@ -198,13 +198,13 @@ This standardized structure ensures consistency throughout the repository.
 
 Each implementation task progresses through a defined lifecycle.
 
-| Status | Description |
-|----------|-------------|
-| Planned | Task has been defined but implementation has not begun. |
-| In Progress | Active implementation is underway. |
-| Review | Implementation is complete and awaiting validation. |
-| Complete | Task has been validated and accepted. |
-| Blocked | Progress is prevented by unresolved dependencies. |
+| Status      | Description                                             |
+| ----------- | ------------------------------------------------------- |
+| Planned     | Task has been defined but implementation has not begun. |
+| In Progress | Active implementation is underway.                      |
+| Review      | Implementation is complete and awaiting validation.     |
+| Complete    | Task has been validated and accepted.                   |
+| Blocked     | Progress is prevented by unresolved dependencies.       |
 
 Tasks should only transition to **Complete** after satisfying all acceptance criteria and preserving architectural integrity.
 
@@ -331,23 +331,23 @@ The remainder of this document is organized into the following sections:
 
 This matrix provides traceability between architectural specifications and implementation tasks.
 
-| Specification | Primary Tasks |
-|---------------|---------------|
-| 00_vision.md | All phases |
-| 01_product_requirements.md | All phases |
-| 02_architecture.md | All phases |
-| 03_database.md | Phase 2 |
-| 04_context_engine.md | Phase 3 |
-| 05_knowledge_platform.md | Phase 4 |
-| 06_retrieval_platform.md | Phase 5 |
-| 07_connector_framework.md | Phase 3 |
-| 08_migration_engine.md | Phase 5 |
-| 09_persona_engine.md | Phase 6 |
-| 10_llm_engine.md | Phase 6 |
-| 11_backend.md | Phase 7 |
-| 12_frontend.md | Phase 8 |
-| 13_workspace.md | Phase 8 |
-| 14_reporting.md | Phase 9 |
+| Specification              | Primary Tasks |
+| -------------------------- | ------------- |
+| 00_vision.md               | All phases    |
+| 01_product_requirements.md | All phases    |
+| 02_architecture.md         | All phases    |
+| 03_database.md             | Phase 2       |
+| 04_context_engine.md       | Phase 3       |
+| 05_knowledge_platform.md   | Phase 4       |
+| 06_retrieval_platform.md   | Phase 5       |
+| 07_connector_framework.md  | Phase 3       |
+| 08_migration_engine.md     | Phase 5       |
+| 09_persona_engine.md       | Phase 6       |
+| 10_llm_engine.md           | Phase 6       |
+| 11_backend.md              | Phase 7       |
+| 12_frontend.md             | Phase 8       |
+| 13_workspace.md            | Phase 8       |
+| 14_reporting.md            | Phase 9       |
 
 Every specification should have corresponding implementation tasks before development is considered complete.
 
@@ -372,18 +372,18 @@ Every phase concludes with a measurable milestone that represents a stable point
 
 # Phase Overview
 
-| Phase | Name | Primary Outcome |
-|--------|------|-----------------|
-| Phase 1 | Repository Foundation | Development environment and project structure established |
-| Phase 2 | Core Domain & Persistence | Shared domain models and persistence layer completed |
-| Phase 3 | Context Intelligence Platform | Context extraction and normalization pipeline operational |
-| Phase 4 | Organizational Knowledge Platform | Organizational knowledge repository and management services operational |
-| Phase 5 | Retrieval & Intelligence Platform | Evidence retrieval and migration reasoning pipeline operational |
-| Phase 6 | AI & Persona Services | Persona adaptation and AI orchestration services operational |
-| Phase 7 | Backend Platform | API layer, orchestration services, and workflow engine completed |
-| Phase 8 | Workspace Experience | User interface and interactive workspace completed |
-| Phase 9 | Reporting Platform | Report generation, export, and publishing capabilities completed |
-| Phase 10 | Stabilization & Production Readiness | Testing, optimization, security, monitoring, and deployment readiness |
+| Phase    | Name                                 | Primary Outcome                                                         |
+| -------- | ------------------------------------ | ----------------------------------------------------------------------- |
+| Phase 1  | Repository Foundation                | Development environment and project structure established               |
+| Phase 2  | Core Domain & Persistence            | Shared domain models and persistence layer completed                    |
+| Phase 3  | Context Intelligence Platform        | Context extraction and normalization pipeline operational               |
+| Phase 4  | Organizational Knowledge Platform    | Organizational knowledge repository and management services operational |
+| Phase 5  | Retrieval & Intelligence Platform    | Evidence retrieval and migration reasoning pipeline operational         |
+| Phase 6  | AI & Persona Services                | Persona adaptation and AI orchestration services operational            |
+| Phase 7  | Backend Platform                     | API layer, orchestration services, and workflow engine completed        |
+| Phase 8  | Workspace Experience                 | User interface and interactive workspace completed                      |
+| Phase 9  | Reporting Platform                   | Report generation, export, and publishing capabilities completed        |
+| Phase 10 | Stabilization & Production Readiness | Testing, optimization, security, monitoring, and deployment readiness   |
 
 ---
 
@@ -704,6 +704,7 @@ A development phase is considered complete only when:
 - Downstream phases are no longer blocked by unresolved dependencies.
 
 Completion of a phase establishes a stable foundation for subsequent implementation work.
+
 # Part 3A — Phase 1: Repository Foundation
 
 ## Overview
@@ -1164,6 +1165,7 @@ Phase 1 is considered complete when:
 - No architectural functionality has been implemented beyond the project foundation.
 
 ---
+
 ## Phase 1 Exit Gate
 
 Before beginning Phase 2, verify that:
@@ -1194,6 +1196,7 @@ Upon completion, the repository will provide:
 - Engineering standards
 
 These deliverables provide the stable foundation required for implementing the Core Domain & Persistence phase.
+
 # Part 3B — Phase 2: Core Domain & Persistence
 
 ## Overview
@@ -1576,6 +1579,7 @@ Upon completion, the platform provides:
 - Fully tested persistence layer
 
 This phase establishes the shared foundation required by every intelligence subsystem within the Migration Intelligence Platform.
+
 # Part 3C — Phase 3: Context Intelligence Platform
 
 ## Overview
@@ -1924,7 +1928,28 @@ Validate the complete Context Intelligence Platform.
 
 ### Task P3.6.4 — Performance Tests
 
+#### Deliverables
+
+- `tests/test_context_performance.py` — 3 performance tests covering context pipeline throughput
+- `test_bulk_context_workflow` — creates 10 projects and runs full context workflow on each, verifying all are stored
+- `test_bulk_context_version_history` — creates a context with 5 versions and verifies each version is retrievable
+- `test_bulk_context_scoring` — creates 10 context records and verifies each has positive completeness score
+
+#### Acceptance Criteria
+
+- Performance targets achieved.
+
+#### Status
+
+✅ **Completed** — `tests/test_context_performance.py` (3 tests)
+
 ### Task P3.6.5 — End-to-End Context Pipeline Tests
+
+#### Deliverables
+
+- `tests/test_context_e2e.py` — 2 end-to-end tests covering the complete context pipeline
+- `test_e2e_python_artifact_through_full_pipeline` — intake, normalize, discover technologies, analyze dependencies, parse configuration, run context workflow, verify versioning and persistence
+- `test_e2e_artifact_normalize_extract_persist_cycle` — config parsing, create context, update context with new version, verify version history
 
 #### Acceptance Criteria
 
@@ -1932,6 +1957,10 @@ Validate the complete Context Intelligence Platform.
 - Validation successful.
 - Performance targets achieved.
 - Complete context pipeline operational.
+
+#### Status
+
+✅ **Completed** — `tests/test_context_e2e.py` (2 tests)
 
 ---
 
@@ -1964,6 +1993,7 @@ Upon completion, the platform provides:
 - Fully tested Context Intelligence Platform
 
 The resulting Context Models become the primary input to the Organizational Knowledge Platform implemented in Phase 4.
+
 # Part 3D — Phase 4: Organizational Knowledge Platform
 
 ## Overview
@@ -2012,10 +2042,8 @@ Implement the central repository responsible for storing and managing all organi
 
 #### Deliverables
 
-- Knowledge repository
-- Repository interface
-- CRUD operations
-- Repository validation
+- `backend/src/migration_intelligence/services/knowledge.py` — knowledge lifecycle service
+- `tests/test_knowledge_service.py` — 7 tests covering lifecycle management
 
 #### Acceptance Criteria
 
@@ -2029,7 +2057,7 @@ Large
 
 #### Status
 
-Planned
+✅ **Completed** — `backend/src/migration_intelligence/services/knowledge.py`, `tests/test_knowledge_service.py` (7 tests)
 
 ---
 
@@ -2037,9 +2065,9 @@ Planned
 
 #### Deliverables
 
-- Storage abstraction
-- Repository adapters
-- Storage optimization
+- `backend/src/migration_intelligence/services/storage.py` — KnowledgeStorage ABC + SqlAlchemyKnowledgeStorage adapter
+- `repositories/knowledge.py` — updated to accept session or storage adapter
+- `tests/test_knowledge_storage.py` — 8 tests covering abstraction and adapters
 
 #### Acceptance Criteria
 
@@ -2050,20 +2078,34 @@ Planned
 
 Medium
 
+#### Status
+
+✅ **Completed** — `backend/src/migration_intelligence/services/storage.py`, `repositories/knowledge.py`, `tests/test_knowledge_storage.py` (8 tests)
+
 ---
 
 ### Task P4.1.3 — Knowledge Versioning
 
 #### Deliverables
 
-- Version history
-- Change tracking
-- Rollback support
+- models/knowledge.py — KnowledgeVersion model (snapshot of KnowledgeItem fields + version_number + change_summary)
+- schemas/knowledge.py — KnowledgeVersionResponse schema
+- services/storage.py — version methods on KnowledgeStorage ABC + SqlAlchemyKnowledgeStorage
+- services/knowledge.py — create_knowledge_version(), get_knowledge_version_history(), rollback_knowledge()
+- tests/test_knowledge_versioning.py — 9 tests
 
 #### Acceptance Criteria
 
 - Multiple versions supported.
 - Previous versions recoverable.
+
+#### Estimated Complexity
+
+Medium
+
+#### Status
+
+✅ Completed — backend/src/migration_intelligence/models/knowledge.py, schemas/knowledge.py, services/storage.py, services/knowledge.py, tests/test_knowledge_versioning.py (9 tests)
 
 ---
 
@@ -2077,47 +2119,83 @@ Organize knowledge into a structured, navigable knowledge graph.
 
 ### Task P4.2.1 — Knowledge Classification
 
+#### Implements
+
+- 05_knowledge_platform.md
+
 #### Deliverables
 
-- Classification engine
-- Category assignment
-- Taxonomy support
+- services/classifier.py — classification engine with category assignment and taxonomy support
+- tests/test_knowledge_classification.py — 16 tests
 
 #### Acceptance Criteria
 
 - Knowledge classified automatically.
 - Categories configurable.
 
+#### Estimated Complexity
+
+Medium
+
+#### Status
+
+✅ Completed — backend/src/migration_intelligence/services/classifier.py, tests/test_knowledge_classification.py (16 tests)
+
 ---
 
 ### Task P4.2.2 — Knowledge Relationships
 
+#### Implements
+
+- 05_knowledge_platform.md
+
 #### Deliverables
 
-- Relationship graph
-- Parent-child links
-- Cross references
+- models/knowledge.py — RelationshipType enum + KnowledgeRelationship model
+- schemas/relationship.py — create/response/graph schemas
+- services/relationships.py — CRUD + BFS graph traversal + path finding
+- tests/test_knowledge_relationships.py — 20 tests
 
 #### Acceptance Criteria
 
 - Relationships preserved.
 - Graph traversable.
 
+#### Estimated Complexity
+
+Medium
+
+#### Status
+
+✅ Completed — backend/src/migration_intelligence/models/knowledge.py, schemas/relationship.py, services/relationships.py, tests/test_knowledge_relationships.py (20 tests)
+
 ---
 
 ### Task P4.2.3 — Metadata Management
 
+#### Implements
+
+- 05_knowledge_platform.md
+
 #### Deliverables
 
-- Metadata schema
-- Tags
-- Labels
-- Ownership metadata
+- models/knowledge.py — KnowledgeMetadata model (tags, labels, ownership, technologies, domains)
+- schemas/metadata.py — create/update/response/search schemas
+- services/metadata.py — CRUD + tag/label search
+- tests/test_knowledge_metadata.py — 16 tests
 
 #### Acceptance Criteria
 
 - Metadata complete.
 - Metadata searchable.
+
+#### Estimated Complexity
+
+Medium
+
+#### Status
+
+✅ Completed — backend/src/migration_intelligence/models/knowledge.py, schemas/metadata.py, services/metadata.py, tests/test_knowledge_metadata.py (16 tests)
 
 ---
 
@@ -2144,7 +2222,7 @@ Prepare organizational knowledge for efficient retrieval.
 
 ---
 
-### Task P4.3.2 — Semantic Index
+### Task P4.3.2 — Semantic Index ✅
 
 #### Deliverables
 
@@ -2157,9 +2235,11 @@ Prepare organizational knowledge for efficient retrieval.
 - Embeddings generated.
 - Semantic lookup operational.
 
+✅ Completed — `backend/src/migration_intelligence/models/knowledge.py` (KnowledgeEmbedding), `schemas/semantic_index.py`, `services/semantic_index.py`, `tests/test_knowledge_semantic_index.py` (22 tests)
+
 ---
 
-### Task P4.3.3 — Incremental Index Updates
+### Task P4.3.3 — Incremental Index Updates ✅
 
 #### Deliverables
 
@@ -2169,6 +2249,8 @@ Prepare organizational knowledge for efficient retrieval.
 #### Acceptance Criteria
 
 - Index updates without full rebuild.
+
+✅ Completed — `backend/src/migration_intelligence/services/search_index.py` (incremental_update), `services/semantic_index.py` (incremental_update), `services/knowledge.py` (changed_fields in \_auto_index), `tests/test_knowledge_incremental_index.py` (10 tests)
 
 ---
 
@@ -2180,7 +2262,7 @@ Maintain quality and consistency of organizational knowledge.
 
 ---
 
-### Task P4.4.1 — Validation Policies
+### Task P4.4.1 — Validation Policies — **Completed**
 
 #### Deliverables
 
@@ -2194,7 +2276,7 @@ Maintain quality and consistency of organizational knowledge.
 
 ---
 
-### Task P4.4.2 — Duplicate Detection
+### Task P4.4.2 — Duplicate Detection — **Completed**
 
 #### Deliverables
 
@@ -2209,7 +2291,7 @@ Maintain quality and consistency of organizational knowledge.
 
 ---
 
-### Task P4.4.3 — Lifecycle Management
+### Task P4.4.3 — Lifecycle Management — **Completed**
 
 #### Deliverables
 
@@ -2232,7 +2314,7 @@ Provide reusable services for interacting with organizational knowledge.
 
 ---
 
-### Task P4.5.1 — Query Service
+### Task P4.5.1 — Query Service — **Completed**
 
 #### Deliverables
 
@@ -2246,7 +2328,7 @@ Provide reusable services for interacting with organizational knowledge.
 
 ---
 
-### Task P4.5.2 — Recommendation Service
+### Task P4.5.2 — Recommendation Service — **Completed**
 
 #### Deliverables
 
@@ -2383,6 +2465,7 @@ Upon completion, the platform provides:
 - Fully Tested Knowledge Platform
 
 The Organizational Knowledge Platform becomes the authoritative knowledge source for the Retrieval & Intelligence Platform implemented in Phase 5.
+
 # Part 3E — Phase 5: Retrieval & Intelligence Platform
 
 ## Overview
@@ -2846,6 +2929,7 @@ Upon completion, the platform provides:
 - Fully Tested Retrieval & Intelligence Platform
 
 The resulting **Migration Intelligence** artifacts become the primary input to the AI & Persona Services implemented in Phase 6.
+
 # Part 3F — Phase 6: AI & Persona Services
 
 ## Overview
@@ -3267,6 +3351,7 @@ Upon completion, the platform provides:
 - Fully Tested AI Services
 
 These services transform Migration Intelligence into audience-specific, explainable outputs that can be consumed through the Backend Platform implemented in Phase 7.
+
 # Part 3G — Phase 7: Backend Platform
 
 ## Overview
@@ -3673,6 +3758,7 @@ Upon completion, the platform provides:
 - Fully Tested Backend Platform
 
 The Backend Platform exposes the complete intelligence pipeline through stable APIs that can be consumed by the Workspace Experience implemented in Phase 8.
+
 # Part 3H — Phase 8: Workspace Experience
 
 ## Overview
@@ -4104,6 +4190,7 @@ Upon completion, the platform provides:
 - Fully Tested User Workflows
 
 The Workspace Experience enables users to interact with every capability provided by the Migration Intelligence Platform through a unified, intuitive interface. The intelligence generated by the platform is now fully accessible and ready to be transformed into stakeholder-specific deliverables during Phase 9.
+
 # Part 3I — Phase 9: Reporting Platform
 
 ## Overview
@@ -4486,6 +4573,7 @@ Upon completion, the platform provides:
 - Fully Tested Reporting Platform
 
 The Reporting Platform transforms Migration Intelligence into professional deliverables suitable for architects, engineering teams, project managers, executives, and clients.
+
 # Part 3J — Phase 10: Platform Hardening & Production Readiness
 
 ## Overview
@@ -4868,6 +4956,7 @@ Upon completion, the platform provides:
 - Production Release Candidate
 
 The Migration Intelligence Platform is fully prepared for deployment, operation, maintenance, and future evolution.
+
 # Part 5 — Implementation Standards
 
 ## Coding Standards
