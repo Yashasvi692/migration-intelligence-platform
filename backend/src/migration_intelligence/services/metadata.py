@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import uuid
+from typing import Any, cast
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -173,18 +174,16 @@ async def _get_all_metadata(
     return list(result.scalars().all())
 
 
-def _parse_json_list(value: str | None) -> list:
+def _parse_json_list(value: str | None) -> list[Any]:
     if not value:
         return []
     try:
-        return json.loads(value)
-    except (json.JSONDecodeError, TypeError):
-        return [v.strip() for v in value.split(",")]
+        return cast(list[Any], json.loads(value))
     except (json.JSONDecodeError, TypeError):
         return [v.strip() for v in value.split(",") if v.strip()]
 
 
-def _parse_json_dict(value: str | None) -> dict:
+def _parse_json_dict(value: str | None) -> dict[str, Any]:
     if not value:
         return {}
-    return json.loads(value)
+    return cast(dict[str, Any], json.loads(value))

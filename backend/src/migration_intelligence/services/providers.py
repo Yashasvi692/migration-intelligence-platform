@@ -5,6 +5,7 @@ import json
 import os
 import traceback
 from dataclasses import dataclass
+from typing import Any
 
 from migration_intelligence.core.logging import get_logger
 from migration_intelligence.schemas.ai_capability import (
@@ -500,15 +501,16 @@ class GeminiProvider(AIProvider):
             return ""
         reason = getattr(candidates[0], "finish_reason", "")
         if hasattr(reason, "name"):
-            return reason.name
+            return str(reason.name)
         return str(reason)
 
     @staticmethod
     def _map_error(exc: Exception) -> ProviderResponse:
+        genai_errors: Any = None
         try:
             from google.genai import errors as genai_errors
         except ImportError:
-            genai_errors = None
+            pass
 
         if genai_errors is not None and isinstance(exc, genai_errors.APIError):
             code = getattr(exc, "code", None)
@@ -543,10 +545,11 @@ class GeminiProvider(AIProvider):
                     error=f"Gemini API error: {code_mapping[code]}",
                 )
 
+        gcp_exc: Any = None
         try:
             from google.api_core import exceptions as gcp_exc
         except ImportError:
-            gcp_exc = None
+            pass
 
         if gcp_exc is not None:
             mapping = {
@@ -565,7 +568,7 @@ class GeminiProvider(AIProvider):
                     )
 
         message = str(exc).lower()
-        tokens = ("api key", "permission", "authentication")
+        tokens: tuple[str, ...] = ("api key", "permission", "authentication")
         if any(token in message for token in tokens):
             return ProviderResponse(
                 success=False,

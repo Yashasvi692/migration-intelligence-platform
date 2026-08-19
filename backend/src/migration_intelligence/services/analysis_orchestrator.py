@@ -7,7 +7,10 @@ from dataclasses import dataclass
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from migration_intelligence.models.intelligence import MigrationIntelligence
+from migration_intelligence.models.intelligence import (
+    MigrationConfidenceLevel,
+    MigrationIntelligence,
+)
 from migration_intelligence.models.project import Project, ProjectStatus
 from migration_intelligence.repositories.context import ContextRepository
 from migration_intelligence.repositories.migration import MigrationRepository
@@ -194,7 +197,9 @@ async def run_analysis(
         recommendations=json.dumps(
             [r.model_dump() for r in intelligence_result.recommendations]
         ),
-        confidence_level=intelligence_result.confidence_breakdown.overall
+        confidence_level=MigrationConfidenceLevel(
+            intelligence_result.confidence_breakdown.overall
+        )
         if intelligence_result.confidence_breakdown
         else None,
         supporting_evidence=intelligence_result.evidence_package.model_dump_json()

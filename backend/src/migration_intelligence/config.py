@@ -26,11 +26,7 @@ class Settings:
         self.debug = os.getenv("APP_DEBUG", "true").lower() in ("true", "1", "yes")
         self.host = os.getenv("APP_HOST", "0.0.0.0")
         self.port = int(os.getenv("APP_PORT", "8000"))
-        default_db = (
-            "sqlite+aiosqlite:///test.db"
-            if self.environment == "test"
-            else "sqlite+aiosqlite:///local.db"
-        )
+        default_db = "postgresql+asyncpg://postgres:postgres@localhost:5432/migration_intelligence"
         self.database_url = os.getenv("DATABASE_URL", default_db)
         self.secret_key = os.getenv("APP_SECRET_KEY", "change-me-in-production")
         raw_allowed = os.getenv("APP_ALLOWED_HOSTS", "localhost,127.0.0.1")

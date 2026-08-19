@@ -1,7 +1,7 @@
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, cast
 
 from sqlalchemy import func, select
 
@@ -114,7 +114,10 @@ async def publish_knowledge_item(
     if item.validation_status not in PUBLISHABLE_STATUSES:
         return LifecycleTransition(
             success=False,
-            message=f"Cannot publish: validation status is '{item.validation_status.value}', requires 'validated'.",
+            message=(
+                f"Cannot publish: validation status is "
+                f"'{item.validation_status.value}', requires 'validated'."
+            ),
         )
 
     session = _get_session(repo)
@@ -184,7 +187,9 @@ async def transition_lifecycle_stage(
     if target_stage not in allowed:
         return LifecycleTransition(
             success=False,
-            message=f"Cannot transition from '{current.value}' to '{target_stage.value}'.",
+            message=(
+                f"Cannot transition from '{current.value}' to '{target_stage.value}'."
+            ),
         )
     update_data: dict = {"lifecycle_stage": target_stage}
     if target_stage == LifecycleStage.PUBLISHED:
@@ -261,7 +266,7 @@ async def create_knowledge_version(
     snapshot = _extract_version_snapshot(item)
     latest = await repo.get_latest_version_number(item_id)
     version_number = latest + 1
-    version = await repo.create_version(
+    await repo.create_version(
         knowledge_item_id=item_id,
         version_number=version_number,
         snapshot=snapshot,
@@ -326,7 +331,10 @@ async def list_active_knowledge(
     limit: int = 100,
 ) -> tuple[list[KnowledgeItem], int]:
     filters = {"lifecycle_stage_in": list(ACTIVE_STAGES)}
-    return await repo.search(filters=filters, offset=offset, limit=limit)
+    return cast(
+        tuple[list[KnowledgeItem], int],
+        await repo.search(filters=filters, offset=offset, limit=limit),
+    )
 
 
 async def list_archived_knowledge(
@@ -336,7 +344,10 @@ async def list_archived_knowledge(
     limit: int = 100,
 ) -> tuple[list[KnowledgeItem], int]:
     filters = {"lifecycle_stage": LifecycleStage.ARCHIVED}
-    return await repo.search(filters=filters, offset=offset, limit=limit)
+    return cast(
+        tuple[list[KnowledgeItem], int],
+        await repo.search(filters=filters, offset=offset, limit=limit),
+    )
 
 
 async def list_deprecated_knowledge(
@@ -346,7 +357,10 @@ async def list_deprecated_knowledge(
     limit: int = 100,
 ) -> tuple[list[KnowledgeItem], int]:
     filters = {"lifecycle_stage": LifecycleStage.SUPERSEDED}
-    return await repo.search(filters=filters, offset=offset, limit=limit)
+    return cast(
+        tuple[list[KnowledgeItem], int],
+        await repo.search(filters=filters, offset=offset, limit=limit),
+    )
 
 
 async def list_deleted_knowledge(
@@ -356,7 +370,10 @@ async def list_deleted_knowledge(
     limit: int = 100,
 ) -> tuple[list[KnowledgeItem], int]:
     filters = {"lifecycle_stage": LifecycleStage.DELETED}
-    return await repo.search(filters=filters, offset=offset, limit=limit)
+    return cast(
+        tuple[list[KnowledgeItem], int],
+        await repo.search(filters=filters, offset=offset, limit=limit),
+    )
 
 
 async def _count_evidence(session, knowledge_item_id: uuid.UUID) -> int:

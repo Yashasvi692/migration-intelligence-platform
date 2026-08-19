@@ -65,7 +65,7 @@ async def send_message(
     project_id: uuid.UUID,
     session_id: str,
     content: str = Query(..., min_length=1),
-    db: Annotated[AsyncSession, Depends(get_db)] = None,
+    db: Annotated[AsyncSession | None, Depends(get_db)] = None,
     current_user: Annotated[User | None, Depends(get_current_user)] = None,
 ):
     session = _manager.get_session(session_id)
@@ -100,6 +100,14 @@ async def send_message(
         len(user_question),
         user_question[:120],
     )
+    if db is None:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=ErrorDetail(
+                code="DB_UNAVAILABLE",
+                message="Database session unavailable",
+            ).model_dump(),
+        )
     ai_service = ConversationAIService(db, _manager)
     ai_content, ai_citations = await ai_service.generate_response_with_citations(
         session, user_question
@@ -122,8 +130,8 @@ async def send_message(
                 "timestamp": user_turn.timestamp.isoformat(),
             },
             "assistant_message": {
-                "role": ai_turn.role,
-                "content": ai_turn.content,
+                "role": ai_turn.role if ai_turn else "assistant",
+                "content": ai_turn.content if ai_turn else ai_content,
                 "citations": ai_turn.citations if ai_turn else [],
                 "timestamp": ai_turn.timestamp.isoformat() if ai_turn else None,
             },

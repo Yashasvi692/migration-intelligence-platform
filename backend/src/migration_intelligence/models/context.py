@@ -1,11 +1,15 @@
 import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, ForeignKey, Integer, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from migration_intelligence.core.database import Base
+
+if TYPE_CHECKING:
+    from migration_intelligence.models.project import Project
 
 
 class Context(Base):
@@ -43,7 +47,7 @@ class Context(Base):
         onupdate=func.now(),
     )
 
-    project: Mapped["Project"] = relationship(back_populates="contexts")  # noqa: F821
+    project: Mapped["Project"] = relationship(back_populates="contexts")
     versions: Mapped[list["ContextVersion"]] = relationship(
         back_populates="context",
         cascade="all, delete-orphan",

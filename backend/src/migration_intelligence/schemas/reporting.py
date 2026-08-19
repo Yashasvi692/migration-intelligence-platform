@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
+from typing import Annotated
 
 from pydantic import BaseModel, Field
 
@@ -41,9 +42,9 @@ class ReportCreate(BaseModel):
 
 
 class ReportUpdate(BaseModel):
-    title: str | None = Field(None, max_length=500)
+    title: Annotated[str | None, Field(max_length=500)] = None
     status: ReportStatus | None = None
-    intended_audience: str | None = Field(None, max_length=255)
+    intended_audience: Annotated[str | None, Field(max_length=255)] = None
     scope: str | None = None
     executive_summary: str | None = None
     findings: dict | None = None

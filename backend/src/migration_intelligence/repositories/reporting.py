@@ -47,7 +47,10 @@ class ReportRepository:
                 self.session.add(section)
 
         await self.session.commit()
-        return await self.get_by_id(report.id)
+        saved = await self.get_by_id(report.id)
+        if saved is None:
+            raise RuntimeError("Failed to reload saved report")
+        return saved
 
     async def get_by_id(self, report_id: uuid.UUID) -> Report | None:
         stmt = (

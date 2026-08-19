@@ -42,6 +42,8 @@ async def build_report_from_template(
 
     template_repo = ReportTemplateRepository(session)
     template = await template_repo.get_by_id(template_id)
+    if template is None:
+        raise ValueError(f"Report template {template_id} not found")
 
     section_defs = template.section_definitions or {}
     sections = []
@@ -87,6 +89,12 @@ async def build_report_from_template(
         await repo.update(report.id, update_data)
 
     return report
+
+
+def _section_html(sec: dict) -> str:
+    title = sec["title"]
+    content = sec["content"]
+    return f"<section><h3>{title}</h3><div>{content}</div></section>\n"
 
 
 async def publish_report(
@@ -239,17 +247,27 @@ async def export_report(
         )
 
     if export_format == "html":
-        sections_html = ""
-        for s in sections_data:
-            sections_html += (
-                f"<section><h3>{s['title']}</h3><div>{s['content']}</div></section>\n"
-            )
-        content = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{report.title}</title></head><body>
-<article><h1>{report.title}</h1>
-<p><strong>Type:</strong> {report_data["report_type"]} | <strong>Status:</strong> {report_data["status"]} | <strong>Version:</strong> {report.version}</p>
-{report.executive_summary and f"<h2>Executive Summary</h2><p>{report.executive_summary}</p>" or ""}
-{sections_html}
-</article></body></html>"""
+        sections_html = "".join(_section_html(sec) for sec in sections_data)
+        content = "".join(
+            [
+                '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">',
+                f"<title>{report.title}</title></head><body>\n",
+                f"<article><h1>{report.title}</h1>\n",
+                "<p><strong>Type:</strong> {rt} | <strong>Status:</strong> {st} "
+                "| <strong>Version:</strong> {v}</p>\n".format(
+                    rt=report_data["report_type"],
+                    st=report_data["status"],
+                    v=report.version,
+                ),
+                (
+                    f"<h2>Executive Summary</h2><p>{report.executive_summary}</p>\n"
+                    if report.executive_summary
+                    else ""
+                ),
+                sections_html,
+                "</article></body></html>",
+            ]
+        )
         return ReportExportResponse(
             report_id=report.id,
             format="html",
@@ -258,14 +276,18 @@ async def export_report(
             mime_type="text/html",
         )
 
-    content = f"""Report: {report.title}
-Type: {report_data["report_type"]}  Status: {report_data["status"]}  Version: {report.version}
-{"=" * 60}
-{report.executive_summary or ""}
-{"=" * 60}
-"""
-    for s in sections_data:
-        content += f"\n## {s['title']}\n{s.get('content') or ''}\n"
+    content = "".join(
+        [
+            f"Report: {report.title}\n",
+            f"Type: {report_data['report_type']}  Status: {report_data['status']}  ",
+            f"Version: {report.version}\n",
+            "=" * 60 + "\n",
+            f"{report.executive_summary or ''}\n",
+            "=" * 60 + "\n",
+        ]
+    )
+    for sec in sections_data:
+        content += f"\n## {sec['title']}\n{sec.get('content') or ''}\n"
 
     mime = (
         "application/pdf"

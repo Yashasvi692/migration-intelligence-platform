@@ -1,12 +1,16 @@
 import enum
 import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, Enum, ForeignKey, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from migration_intelligence.core.database import Base
+
+if TYPE_CHECKING:
+    from migration_intelligence.models.project import Project
 
 
 class MigrationConfidenceLevel(str, enum.Enum):
@@ -55,4 +59,4 @@ class MigrationIntelligence(Base):
         onupdate=func.now(),
     )
 
-    project: Mapped["Project"] = relationship(back_populates="migration_intelligences")  # noqa: F821
+    project: Mapped["Project"] = relationship(back_populates="migration_intelligences")

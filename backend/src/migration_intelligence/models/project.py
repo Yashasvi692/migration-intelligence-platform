@@ -1,12 +1,17 @@
 import enum
 import uuid
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, Enum, Integer, String, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from migration_intelligence.core.database import Base
+
+if TYPE_CHECKING:
+    from migration_intelligence.models.context import Context
+    from migration_intelligence.models.intelligence import MigrationIntelligence
 
 
 class ProjectStatus(str, enum.Enum):
@@ -54,7 +59,7 @@ class Project(Base):
 
     contexts: Mapped[list["Context"]] = relationship(
         back_populates="project", cascade="all, delete-orphan"
-    )  # noqa: F821
+    )
     migration_intelligences: Mapped[list["MigrationIntelligence"]] = relationship(
         back_populates="project", cascade="all, delete-orphan"
-    )  # noqa: F821
+    )

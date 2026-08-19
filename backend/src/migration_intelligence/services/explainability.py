@@ -111,7 +111,8 @@ async def build_explainability_report(
 ) -> dict:
     explanations = []
     for rec in result.recommendations:
-        traces = await trace_evidence(rec, result.evidence_package)
+        package = result.evidence_package
+        traces = await trace_evidence(rec, package) if package else []
         explanations.append(
             ExplanationDetail(
                 recommendation_id=rec.recommendation_id,

@@ -51,6 +51,9 @@ media/
 *.pkl
 *.npy
 
+# ---- Backups ----
+.backups/
+
 # ---- IDE / Editor ----
 .vscode/
 .idea/

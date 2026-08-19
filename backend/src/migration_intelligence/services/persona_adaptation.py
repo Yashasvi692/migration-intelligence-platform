@@ -155,6 +155,7 @@ class PersonaIntelligenceGenerator:
         persona = self.engine.registry.get(persona_id)
         if persona is None:
             persona = self.engine.registry.get("exec")
+        assert persona is not None
 
         adapted_findings = self.engine.adapt_findings(intelligence.findings, persona)
         adapted_recs = self.engine.adapt_recommendations(
@@ -178,7 +179,10 @@ class PersonaIntelligenceGenerator:
             adapted_insights=[i.description for i in intelligence.insights],
             relevant_risks=adapted_risks,
             adapted_recommendations=adapted_recs,
-            supporting_rationale=f"Based on {len(intelligence.findings)} findings and {len(intelligence.recommendations)} recommendations.",
+            supporting_rationale=(
+                f"Based on {len(intelligence.findings)} findings and "
+                f"{len(intelligence.recommendations)} recommendations."
+            ),
             traceability_refs=[
                 str(r.recommendation_id) for r in intelligence.recommendations
             ],

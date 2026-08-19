@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from typing import Annotated
 
 from pydantic import BaseModel, Field
 
@@ -10,7 +11,7 @@ class RelationshipCreate(BaseModel):
     source_knowledge_item_id: uuid.UUID
     target_knowledge_item_id: uuid.UUID
     relationship_type: RelationshipType
-    confidence: float | None = Field(None, ge=0.0, le=1.0)
+    confidence: Annotated[float | None, Field(ge=0.0, le=1.0)] = None
     evidence_id: uuid.UUID | None = None
 
 

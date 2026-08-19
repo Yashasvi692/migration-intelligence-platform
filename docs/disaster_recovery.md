@@ -25,7 +25,7 @@ python backend/scripts/backup.py backup
 python backend/scripts/backup.py list
 
 # Restore
-python backend/scripts/backup.py restore local_db_20260101_120000.db
+python backend/scripts/backup.py restore pg_db_20260101_120000.dump
 ```
 
 ## 3. Recovery Procedures

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 import time
 import uuid
+from typing import Any, cast
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -98,21 +100,21 @@ async def discover_candidates(
             limit=request.max_candidates,
         )
 
-        for r in sem_results.results:
-            if r.knowledge_item_id not in candidates_map:
-                candidates_map[r.knowledge_item_id] = CandidateEvidence(
-                    knowledge_item_id=r.knowledge_item_id,
-                    title=r.title or "",
-                    category=r.category or "",
+        for sr in sem_results.results:
+            if sr.knowledge_item_id not in candidates_map:
+                candidates_map[sr.knowledge_item_id] = CandidateEvidence(
+                    knowledge_item_id=sr.knowledge_item_id,
+                    title=sr.title or "",
+                    category=sr.category or "",
                     source="semantic_search",
-                    relevance_score=r.score,
-                    confidence=_score_to_confidence(r.score),
-                    validation_status=r.validation_status,
-                    lifecycle_stage=r.lifecycle_stage,
+                    relevance_score=sr.score,
+                    confidence=_score_to_confidence(sr.score),
+                    validation_status=sr.validation_status,
+                    lifecycle_stage=sr.lifecycle_stage,
                 )
             else:
-                existing = candidates_map[r.knowledge_item_id]
-                existing.relevance_score = max(existing.relevance_score, r.score)
+                existing = candidates_map[sr.knowledge_item_id]
+                existing.relevance_score = max(existing.relevance_score, sr.score)
                 existing.source = "hybrid"
     except Exception:
         pass
@@ -325,10 +327,10 @@ async def _get_metadata(
     return result.scalar_one_or_none()
 
 
-def _parse_json_list(value: str | None) -> list:
+def _parse_json_list(value: str | None) -> list[Any]:
     if not value:
         return []
     try:
-        return json.loads(value)
+        return cast(list[Any], json.loads(value))
     except (json.JSONDecodeError, TypeError):
         return [v.strip() for v in value.split(",")]

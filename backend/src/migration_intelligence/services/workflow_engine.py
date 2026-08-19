@@ -105,7 +105,7 @@ class WorkflowEngine:
                 step.status = StepStatus.RUNNING
                 step.started_at = datetime.now(timezone.utc)
                 try:
-                    kwargs = {"context": instance.context}
+                    kwargs: dict[str, Any] = {"context": instance.context}
                     if session is not None:
                         kwargs["session"] = session
                     result = await step.handler(**kwargs)

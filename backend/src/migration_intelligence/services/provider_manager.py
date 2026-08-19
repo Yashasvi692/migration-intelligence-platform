@@ -29,6 +29,7 @@ class ProviderFactory:
         if provider_type in self._providers:
             return self._providers[provider_type]
 
+        provider: AIProvider
         if provider_type == "openai":
             provider = OpenAIProvider(
                 api_key=kwargs.get("api_key", os.getenv("OPENAI_API_KEY", "")),

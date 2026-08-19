@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from typing import Annotated
 
 from pydantic import BaseModel, Field
 
@@ -14,24 +15,24 @@ class KnowledgeItemCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=255)
     knowledge_category: KnowledgeCategory
     description: str | None = None
-    confidence_score: float | None = Field(None, ge=0.0, le=1.0)
+    confidence_score: Annotated[float | None, Field(ge=0.0, le=1.0)] = None
     validation_status: ValidationStatus = ValidationStatus.DRAFT
     version: str = "1.0"
     lifecycle_stage: LifecycleStage = LifecycleStage.OBSERVED
     publication_date: datetime | None = None
-    deprecation_status: str | None = Field(None, max_length=50)
+    deprecation_status: Annotated[str | None, Field(max_length=50)] = None
 
 
 class KnowledgeItemUpdate(BaseModel):
-    title: str | None = Field(None, min_length=1, max_length=255)
+    title: Annotated[str | None, Field(min_length=1, max_length=255)] = None
     knowledge_category: KnowledgeCategory | None = None
     description: str | None = None
-    confidence_score: float | None = Field(None, ge=0.0, le=1.0)
+    confidence_score: Annotated[float | None, Field(ge=0.0, le=1.0)] = None
     validation_status: ValidationStatus | None = None
-    version: str | None = Field(None, min_length=1, max_length=20)
+    version: Annotated[str | None, Field(min_length=1, max_length=20)] = None
     lifecycle_stage: LifecycleStage | None = None
     publication_date: datetime | None = None
-    deprecation_status: str | None = Field(None, max_length=50)
+    deprecation_status: Annotated[str | None, Field(max_length=50)] = None
 
 
 class KnowledgeItemResponse(BaseModel):

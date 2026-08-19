@@ -172,26 +172,26 @@ async def generate_compatibility_report(
 
     dep_results: list[DependencyCompatibilityResult] = []
     for dep in dependencies or []:
-        result = await analyze_dependency_compatibility(
+        dep_result = await analyze_dependency_compatibility(
             dep.get("name", ""),
             source_version=dep.get("source_version"),
             target_version=dep.get("target_version"),
         )
-        dep_results.append(result)
+        dep_results.append(dep_result)
 
     arch_results: list[ArchitectureCompatibilityResult] = []
     for pat in architecture_patterns or []:
-        result = await analyze_architecture_compatibility(pat)
-        arch_results.append(result)
+        arch_result = await analyze_architecture_compatibility(pat)
+        arch_results.append(arch_result)
 
     env_results: list[EnvironmentCompatibilityResult] = []
     for rt in runtimes or []:
-        result = await analyze_environment_compatibility(
+        env_result = await analyze_environment_compatibility(
             rt.get("name", ""),
             source_value=rt.get("source_value"),
             target_value=rt.get("target_value"),
         )
-        env_results.append(result)
+        env_results.append(env_result)
 
     blocking: list[str] = []
     warnings: list[str] = []

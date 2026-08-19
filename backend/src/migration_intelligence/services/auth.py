@@ -180,7 +180,7 @@ class AuthService:
             "exp": datetime.now(timezone.utc)
             + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
         }
-        return pyjwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+        return str(pyjwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM))
 
     def verify_token(self, token: str) -> User | None:
         if token.startswith("mock_token_"):

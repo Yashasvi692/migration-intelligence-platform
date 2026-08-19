@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.pool import NullPool
 
 from migration_intelligence.config import settings
 
@@ -28,6 +29,7 @@ class Base(DeclarativeBase):
 engine = create_async_engine(
     settings.database_url,
     echo=settings.debug,
+    poolclass=NullPool if settings.environment == "test" else None,
 )
 
 async_session_factory = async_sessionmaker(

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import time
+from typing import Any, cast
 
 from migration_intelligence.schemas.ai_capability import (
     CapabilityRequest,
@@ -133,9 +134,9 @@ class AIExecutionService:
         )
 
     @staticmethod
-    def _parse_response(content: str) -> dict:
+    def _parse_response(content: str) -> dict[str, Any]:
         try:
-            return json.loads(content)
+            return cast(dict[str, Any], json.loads(content))
         except (json.JSONDecodeError, ValueError):
             return {"text": content}
 
@@ -169,16 +170,16 @@ class OutputValidator:
         return response
 
     @staticmethod
-    def repair_json(content: str) -> dict | None:
+    def repair_json(content: str) -> dict[str, Any] | None:
         try:
-            return json.loads(content)
+            return cast(dict[str, Any], json.loads(content))
         except json.JSONDecodeError:
             import re
 
             match = re.search(r"\{.*\}", content, re.DOTALL)
             if match:
                 try:
-                    return json.loads(match.group())
+                    return cast(dict[str, Any], json.loads(match.group()))
                 except json.JSONDecodeError:
                     pass
         return None

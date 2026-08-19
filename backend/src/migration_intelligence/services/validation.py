@@ -58,6 +58,13 @@ def _validate_view_json(data: dict[str, Any], field: str) -> str | None:
     return None
 
 
+def _view_json_rule(field: str) -> BusinessRule:
+    def rule(data: dict[str, Any]) -> str | None:
+        return _validate_view_json(data, field)
+
+    return rule
+
+
 def validate_context_schema(data: dict[str, Any]) -> ValidationResult:
     rules: list[BusinessRule] = [
         _require_project_id,
@@ -65,7 +72,7 @@ def validate_context_schema(data: dict[str, Any]) -> ValidationResult:
     ]
 
     for field in VIEW_FIELDS:
-        rules.append(lambda d, f=field: _validate_view_json(d, f))
+        rules.append(_view_json_rule(field))
 
     return validate_business_rules(data, rules)
 
@@ -169,7 +176,9 @@ def validate_context_consistency(data: dict[str, Any]) -> ValidationResult:
                 errors.append(
                     {
                         "field": ["dependency_view"],
-                        "message": f"Dependency source references unknown technology: {src}",
+                        "message": (
+                            f"Dependency source references unknown technology: {src}"
+                        ),
                         "type": "consistency",
                     }
                 )

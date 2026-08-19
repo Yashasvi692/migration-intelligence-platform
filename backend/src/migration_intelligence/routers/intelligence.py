@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from migration_intelligence.core.database import get_db
+from migration_intelligence.models.intelligence import MigrationConfidenceLevel
 from migration_intelligence.repositories.migration import MigrationRepository
 from migration_intelligence.schemas.common import (
     ErrorDetail,
@@ -65,7 +66,7 @@ async def generate_intelligence(
         risk_assessment=json.dumps([r.model_dump() for r in result.risk_assessments]),
         alternative_analysis=json.dumps([a.model_dump() for a in result.alternatives]),
         recommendations=json.dumps([r.model_dump() for r in result.recommendations]),
-        confidence_level=result.confidence_breakdown.overall
+        confidence_level=MigrationConfidenceLevel(result.confidence_breakdown.overall)
         if result.confidence_breakdown
         else None,
         supporting_evidence=result.evidence_package.model_dump_json()

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import uuid
 from dataclasses import dataclass
+from typing import Any, cast
 
 import numpy as np
 from sqlalchemy import select
@@ -77,7 +78,7 @@ def _load_model():
 
 def generate_embedding(text: str) -> np.ndarray:
     model = _load_model()
-    return model.encode(text, normalize_embeddings=True)
+    return cast(np.ndarray, model.encode(text, normalize_embeddings=True))
 
 
 def _cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
@@ -188,7 +189,7 @@ async def build_index(session: AsyncSession) -> None:
     result = await session.execute(stmt)
     entries = result.all()
     idx = get_index()
-    idx.build(entries)
+    idx.build(cast(list[tuple[uuid.UUID, bytes]], list(entries)))
 
 
 async def search(
@@ -262,16 +263,16 @@ async def _get_embedding_record(
     return result.scalar_one_or_none()
 
 
-def _parse_json_list(value: str | None) -> list:
+def _parse_json_list(value: str | None) -> list[Any]:
     if not value:
         return []
     try:
-        return json.loads(value)
+        return cast(list[Any], json.loads(value))
     except (json.JSONDecodeError, TypeError):
         return [v.strip() for v in value.split(",")]
 
 
-def _parse_json_dict(value: str | None) -> dict:
+def _parse_json_dict(value: str | None) -> dict[str, Any]:
     if not value:
         return {}
-    return json.loads(value)
+    return cast(dict[str, Any], json.loads(value))

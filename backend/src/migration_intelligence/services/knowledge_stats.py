@@ -102,5 +102,5 @@ async def _group_by_validation(session: AsyncSession) -> list[ValidationStatusCo
 
 def _enum_val(val) -> str:
     if hasattr(val, "value"):
-        return val.value
+        return str(val.value)
     return str(val).lower()

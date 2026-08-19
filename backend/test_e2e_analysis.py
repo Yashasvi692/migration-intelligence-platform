@@ -1,17 +1,20 @@
 """End-to-end test for the Migration Intelligence analysis pipeline.
 
-Replicates the pattern from tests/conftest.py (in-memory SQLite, TestClient).
-Exercises: create project -> analyze -> get context -> get knowledge -> get intelligence.
+Replicates the pattern from tests/conftest.py (PostgreSQL test database, TestClient).
+Exercises: create -> analyze -> get context -> get knowledge -> get intelligence.
 """
 
+import asyncio
 import os
 import sys
-import tempfile
 import traceback
 
-_test_db = os.path.join(tempfile.gettempdir(), f"mip_e2e_test_{os.getpid()}.db")
 os.environ.setdefault("APP_ENV", "test")
-os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_test_db}"
+_test_url = os.environ.get(
+    "TEST_DATABASE_URL",
+    "postgresql+asyncpg://postgres:postgres@localhost:5432/migration_intelligence_test",
+)
+os.environ["DATABASE_URL"] = _test_url
 
 _src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 if _src not in sys.path:
@@ -25,11 +28,37 @@ FAIL = 0
 ERRORS: list[str] = []
 
 
-def _cleanup():
-    for suffix in ["", "-wal", "-shm"]:
-        path = _test_db + suffix
-        if os.path.exists(path):
-            os.remove(path)
+def _prepare_test_db() -> None:
+    from urllib.parse import urlparse
+
+    import asyncpg
+
+    parsed = urlparse(_test_url)
+    dbname = parsed.path.lstrip("/")
+    maintenance = parsed._replace(scheme="postgresql", path="/postgres").geturl()
+    test_dsn = parsed._replace(scheme="postgresql").geturl()
+
+    async def _prepare() -> None:
+        conn = await asyncpg.connect(maintenance)
+        try:
+            exists = await conn.fetchval(
+                "SELECT 1 FROM pg_database WHERE datname = $1", dbname
+            )
+            if not exists:
+                await conn.execute(f'CREATE DATABASE "{dbname}"')
+        finally:
+            await conn.close()
+        conn = await asyncpg.connect(test_dsn)
+        try:
+            rows = await conn.fetch(
+                "SELECT tablename FROM pg_tables WHERE schemaname = 'public'"
+            )
+            for row in rows:
+                await conn.execute(f'DROP TABLE IF EXISTS "{row["tablename"]}" CASCADE')
+        finally:
+            await conn.close()
+
+    asyncio.run(_prepare())
 
 
 def check(label: str, condition: bool, detail: str = "") -> None:
@@ -53,6 +82,8 @@ def main() -> int:
     print("=" * 70)
     print("E2E Analysis Pipeline Test")
     print("=" * 70)
+
+    _prepare_test_db()
 
     try:
         with TestClient(app) as client:
@@ -86,7 +117,6 @@ def main() -> int:
             )
             if resp.status_code != 201:
                 print(f"  Response body: {resp.text}")
-                _cleanup()
                 return 1
 
             body = resp.json()
@@ -229,8 +259,6 @@ def main() -> int:
         print(f"\n[UNEXPECTED ERROR] {exc}")
         traceback.print_exc()
         FAIL += 1
-    finally:
-        _cleanup()
 
     return 0 if FAIL == 0 else 1
 
