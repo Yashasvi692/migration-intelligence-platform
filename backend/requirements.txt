@@ -20,7 +20,7 @@ uvicorn==0.51.0
 python-multipart>=0.0.9
 sentence-transformers>=3.0.0
 numpy>=1.26.0
-google-genai>=2.16.0
+google-genai>=2.18.1
 
 # Testing
 pytest>=8.0.0
